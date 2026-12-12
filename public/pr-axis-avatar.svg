@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="pr-axis">
+  <title>pr-axis</title>
+  <rect width="512" height="512" fill="#0d0e10"/>
+  <g transform="translate(76 72) scale(3)" >
+  <path fill="#f7f8fa" d="M6 86.3V40.4Q6 34.5 11.1 31.695L53 8.65Q60 4.8 67 8.65L108 31.2Q117 36.15 108 41.1L67 63.65Q60 67.5 53 63.65L29.5 50.725L44 42.75L60 51.55L88 36.15L60 20.75L21 42.2V94.55ZM52.5 116V87.825Q52.5 80.825 58.5 77.525L112.5 47.825V64.325L67.5 89.075V107.75Z" />
+  <circle cx="60" cy="36.15" r="8.5" fill="#60a5fa"/>
+  </g>
+</svg>

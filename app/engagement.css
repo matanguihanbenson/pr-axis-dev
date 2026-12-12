@@ -1,0 +1,185 @@
+.inquiry {
+  padding: var(--pad);
+  align-self: start;
+}
+.inquiry > p {
+  margin-bottom: 1.4rem;
+}
+.inquiry label {
+  display: block;
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+.inquiry label small {
+  font-size: 0.82rem;
+  color: var(--dim);
+  font-weight: 400;
+}
+.inquiry :where(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--ink);
+  border-radius: var(--radius);
+  border: var(--fine) solid var(--edge);
+  padding: 0.75rem 0.85rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 400;
+  min-height: 3rem;
+}
+.inquiry textarea {
+  resize: vertical;
+}
+.inquiry :is(textarea, input)::placeholder {
+  color: var(--dim);
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.inquiry details {
+  margin-top: 1.25rem;
+  border-top: var(--fine) solid var(--rule);
+}
+.inquiry summary {
+  justify-content: space-between;
+  padding-block: 0.92rem;
+}
+.inquiry details + label,
+.inquiry label + label,
+.inquiry fieldset,
+.inquiry .estimate,
+.inquiry footer {
+  margin-top: 1.25rem;
+}
+.inquiry .fields label,
+.inquiry fieldset label,
+.inquiry .crm-choice {
+  margin: 0;
+}
+.inquiry fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+}
+.inquiry fieldset:last-child {
+  margin-bottom: 0.8rem;
+}
+.inquiry :is(legend, .picked) {
+  color: var(--dim);
+  font-size: 0.875rem !important;
+}
+.inquiry fieldset label,
+.inquiry .crm-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+.inquiry input[type="checkbox"] {
+  appearance: auto;
+  accent-color: var(--accent);
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.inquiry .estimate {
+  margin-bottom: 1.25rem;
+  background: var(--ink);
+}
+.inquiry footer a {
+  font-size: 0.9rem;
+  color: var(--dim);
+  text-decoration: underline;
+  text-underline-offset: 0.24rem;
+}
+.inquiry [aria-invalid="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0.16rem 0 var(--accent);
+}
+.inquiry [role="alert"] {
+  color: var(--paper) !important;
+  border-left: 0.15rem solid var(--accent);
+  margin: 0.8rem 0;
+  padding-left: 0.8rem;
+}
+.ask-marcus__launcher {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+}
+.ask-marcus__launcher strong {
+  position: absolute;
+  right: calc(100% + 0.5rem);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 0.5rem 1rem;
+  white-space: nowrap;
+  display: none;
+}
+.ask-marcus__launcher[aria-expanded="false"]:is(:hover, :focus-visible) strong {
+  display: block;
+}
+
+.inquiry h3 {
+  font-size: 1.35rem;
+  margin-bottom: 1rem;
+}
+.inquiry footer,
+.inquiry summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  justify-content: space-between;
+}
+.inquiry summary {
+  list-style: none;
+}
+.inquiry summary::-webkit-details-marker {
+  display: none;
+}
+.inquiry details {
+  border-bottom: var(--fine) solid var(--rule);
+}
+.inquiry summary svg {
+  color: var(--dim);
+}
+.inquiry details[open] summary svg {
+  transform: rotate(45deg);
+}
+.inquiry .crm-choice {
+  margin-top: 0.6rem;
+}
+.inquiry .picked {
+  margin: 0.65rem 0 1.2rem;
+}
+.inquiry textarea {
+  min-height: 6.3rem;
+}
+.inquiry :is(.fields, .fields label) {
+  min-width: 0;
+}
+.inquiry legend {
+  margin: 0 0 0.4rem;
+}
+.inquiry footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.inquiry select {
+  text-overflow: ellipsis;
+}
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .inquiry fieldset {
+    display: grid;
+  }
+}

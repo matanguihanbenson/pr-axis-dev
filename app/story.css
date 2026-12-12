@@ -1,0 +1,512 @@
+/* Every track has the same clock, including the return to frame zero. */
+.outgoing em:not(:last-child) {
+  margin-right: 0.24em;
+}
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .assembly[data-story] {
+    --clock: 22s;
+    --spring: cubic-bezier(0.24, 0.78, 0.26, 1);
+  }
+  .assembly[data-story]
+    :is(
+      .handset,
+      .caller,
+      .caller > i,
+      .caller p b,
+      .thread,
+      .thread p,
+      .thread em,
+      .delivered,
+      .notice,
+      .dial,
+      .capture,
+      .receipt,
+      .time-flight,
+      .customer footer i,
+      .appointment,
+      .appointment strong,
+      .appointment p,
+      .wires,
+      .core
+    ) {
+    animation-name: var(--motion);
+    animation-duration: var(--clock);
+    animation-iteration-count: infinite;
+    animation-timing-function: var(--spring);
+    animation-fill-mode: both;
+  }
+  .assembly[data-story] .handset {
+    --motion: phone-rise;
+  }
+  .assembly[data-story] .caller {
+    --motion: call-screen;
+  }
+  .assembly[data-story] .caller > i {
+    --motion: quiet;
+  }
+  .assembly[data-story] .caller > i:before,
+  .assembly[data-story] .caller > i:after {
+    animation: calling var(--clock) ease-out both infinite;
+  }
+  .assembly[data-story] .caller > i:after {
+    animation-delay: 0.38s;
+  }
+  .caller p b:first-child {
+    --motion: ringing;
+  }
+  .caller p b:last-child {
+    --motion: missed;
+  }
+  .assembly[data-story] .notice {
+    --motion: alert-in;
+  }
+  .assembly[data-story] .capture {
+    --motion: catch-call;
+  }
+  .assembly[data-story] .receipt {
+    --motion: send-back;
+  }
+  .assembly[data-story] .dial {
+    --motion: align;
+    transform-origin: 0 0;
+  }
+  .assembly[data-story] .wires {
+    --motion: live-axis;
+  }
+  .assembly[data-story] .core {
+    --motion: lift-pivot;
+  }
+  .assembly[data-story] .thread {
+    --motion: conversation;
+  }
+  .assembly[data-story] .outgoing {
+    --motion: compose;
+    transform-origin: bottom right;
+  }
+  .assembly[data-story] .outgoing em {
+    --motion: word;
+    animation-delay: var(--typing);
+  }
+  .outgoing em:nth-child(1) {
+    --typing: 0s;
+  }
+  .outgoing em:nth-child(2) {
+    --typing: 0.116s;
+  }
+  .outgoing em:nth-child(3) {
+    --typing: 0.232s;
+  }
+  .outgoing em:nth-child(4) {
+    --typing: 0.348s;
+  }
+  .outgoing em:nth-child(5) {
+    --typing: 0.464s;
+  }
+  .outgoing em:nth-child(6) {
+    --typing: 0.58s;
+  }
+  .outgoing em:nth-child(7) {
+    --typing: 0.696s;
+  }
+  .outgoing em:nth-child(8) {
+    --typing: 0.812s;
+  }
+  .outgoing em:nth-child(9) {
+    --typing: 0.928s;
+  }
+  .outgoing em:nth-child(10) {
+    --typing: 1.044s;
+  }
+  .outgoing em:nth-child(11) {
+    --typing: 1.16s;
+  }
+  .assembly[data-story] .delivered {
+    --motion: sent;
+  }
+  .assembly[data-story] .incoming {
+    --motion: answer;
+    transform-origin: bottom left;
+  }
+  .assembly[data-story] .time-flight {
+    --motion: carry-time;
+  }
+  .assembly[data-story] .appointment {
+    --motion: open-week;
+  }
+  .assembly[data-story] .appointment strong {
+    --motion: lock-time;
+  }
+  .assembly[data-story] .appointment p {
+    --motion: confirm;
+  }
+  .assembly[data-story] .customer i:first-child {
+    --motion: inquiry;
+  }
+  .assembly[data-story] .customer i:last-child {
+    --motion: booked;
+  }
+  .assembly[data-story]:not([data-playing]) *,
+  .assembly[data-story]:not([data-playing]) *::before,
+  .assembly[data-story]:not([data-playing]) *::after {
+    animation-play-state: paused;
+  }
+}
+@keyframes phone-rise {
+  0%,
+  0.5%,
+  99.5%,
+  100% {
+    transform: translateY(5cqw) rotateY(14deg) rotateZ(-5deg);
+  }
+  5%,
+  28% {
+    transform: translateY(0) rotateY(6deg) rotateZ(-3deg);
+  }
+  36%,
+  90% {
+    transform: rotateY(0) rotateZ(0);
+  }
+}
+@keyframes calling {
+  0%,
+  3%,
+  7.5%,
+  13%,
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  3.8%,
+  8.4% {
+    opacity: 0.88;
+    transform: scale(1.04);
+  }
+  7.49%,
+  12.99% {
+    opacity: 0;
+    transform: scale(1.85);
+  }
+}
+@keyframes call-screen {
+  0%,
+  11%,
+  99.5%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  15%,
+  31% {
+    opacity: 0.68;
+    transform: translateX(0) scale(0.96);
+  }
+  36%,
+  94% {
+    opacity: 0;
+    transform: translateX(-106%) scale(0.96);
+  }
+}
+@keyframes quiet {
+  0%,
+  12%,
+  99%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  15%,
+  95% {
+    opacity: 0;
+    transform: translateY(40%) scale(0.5);
+  }
+}
+@keyframes ringing {
+  0%,
+  12%,
+  99%,
+  100% {
+    transform: none;
+  }
+  14%,
+  96% {
+    transform: translateY(-110%);
+  }
+}
+@keyframes missed {
+  0%,
+  12%,
+  99%,
+  100% {
+    transform: translateY(110%);
+  }
+  14%,
+  96% {
+    transform: none;
+  }
+}
+@keyframes alert-in {
+  0%,
+  14%,
+  100% {
+    transform: translateY(160%) scale(0.88);
+    opacity: 0;
+  }
+  17%,
+  21% {
+    transform: none;
+    opacity: 1;
+  }
+  23%,
+  95% {
+    transform: translateY(-10%) scale(0.13);
+    opacity: 0;
+  }
+}
+@keyframes catch-call {
+  0%,
+  21.5% {
+    transform: translate(var(--from-x), var(--from-y)) scale(0.3);
+    opacity: 0;
+  }
+  23% {
+    transform: translate(var(--from-x), var(--from-y));
+    opacity: 1;
+  }
+  27% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  29%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+@keyframes align {
+  0%,
+  26%,
+  99.5%,
+  100% {
+    transform: rotate(-32deg);
+  }
+  31%,
+  92% {
+    transform: rotate(0);
+  }
+}
+@keyframes lift-pivot {
+  0%,
+  26%,
+  31%,
+  100% {
+    translate: 0 0;
+  }
+  28% {
+    translate: 0 -5px;
+  }
+}
+@keyframes live-axis {
+  0%,
+  20%,
+  99.5%,
+  100% {
+    opacity: 0.56;
+  }
+  26%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes send-back {
+  0%,
+  28% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  29% {
+    opacity: 1;
+    transform: none;
+  }
+  32% {
+    opacity: 1;
+    transform: translate(var(--from-x), 1cqw);
+  }
+  33%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--from-x), 1cqw) scale(0.45);
+  }
+}
+@keyframes conversation {
+  0%,
+  31%,
+  99.5%,
+  100% {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  36%,
+  53% {
+    opacity: 1;
+    transform: translateY(4%);
+  }
+  57%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes compose {
+  0%,
+  36%,
+  97%,
+  100% {
+    opacity: 0;
+    transform: translateY(75%) scale(0.65);
+  }
+  40%,
+  46% {
+    opacity: 1;
+    transform: translateY(9%);
+  }
+  49%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes word {
+  0%,
+  39% {
+    opacity: 0;
+    transform: translateY(0.38em);
+  }
+  39.7%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sent {
+  0%,
+  48%,
+  96%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.6em);
+  }
+  50%,
+  94% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes answer {
+  0%,
+  53%,
+  96%,
+  100% {
+    transform: translateY(120%) scale(0.75);
+    opacity: 0;
+  }
+  57%,
+  93% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes carry-time {
+  0%,
+  60%,
+  95%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.52);
+  }
+  62%,
+  94% {
+    opacity: 1;
+    transform: translate(var(--from-x), var(--from-y));
+  }
+  66%,
+  92% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.9);
+  }
+  70%,
+  90% {
+    opacity: 1;
+    transform: translate(var(--slot-x), var(--slot-y));
+  }
+  72%,
+  88% {
+    opacity: 0;
+    transform: translate(var(--slot-x), var(--slot-y)) scale(0.85);
+  }
+}
+@keyframes open-week {
+  0%,
+  65%,
+  94%,
+  100% {
+    opacity: 0;
+    transform: translate(-24%, -32%) rotateX(67deg) scale(0.4);
+  }
+  69.5%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lock-time {
+  0%,
+  69%,
+  91%,
+  100% {
+    opacity: 0;
+    transform: translateY(-80%) scale(0.68);
+  }
+  72%,
+  89% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes confirm {
+  0%,
+  72%,
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateY(55%);
+  }
+  74%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes inquiry {
+  0%,
+  74%,
+  90%,
+  100% {
+    transform: none;
+  }
+  77%,
+  87% {
+    transform: translateY(-120%);
+  }
+}
+@keyframes booked {
+  0%,
+  74%,
+  90%,
+  100% {
+    transform: translateY(120%);
+  }
+  77%,
+  87% {
+    transform: none;
+  }
+}

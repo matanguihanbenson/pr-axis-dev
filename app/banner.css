@@ -1,0 +1,511 @@
+/* Geometry is measured against the scene, never the screen. The resolved state
+   is the baseline for print, reduced motion and a page without JavaScript. */
+.assembly {
+  container-type: inline-size;
+  margin: 1rem -4vw 0;
+  --metal: color-mix(in srgb, var(--dim), var(--high) 55%);
+  --cool: color-mix(in srgb, var(--accent), white 33%);
+  --muted: color-mix(in srgb, var(--dim), white 25%);
+}
+.assembly > section {
+  position: relative;
+  height: 103cqw;
+  isolation: isolate;
+  perspective: 160cqw;
+  --pivot-x: 67cqw;
+  --pivot-y: 43cqw;
+  --from-x: -44cqw;
+  --from-y: 22cqw;
+  --slot-x: 6cqw;
+  --slot-y: 36cqw;
+  --small: clamp(0.66rem, 2.94cqw, 0.87rem);
+  --body: clamp(0.74rem, 3.35cqw, 1.05rem);
+  --phone-w: 42cqw;
+  --phone-h: 80cqw;
+  --phone-x: 3cqw;
+  --phone-y: 9cqw;
+  font-variant-numeric: tabular-nums;
+}
+.assembly :is(p, strong, b, small, i, header, h3) {
+  font-size: inherit;
+  color: inherit;
+  line-height: 1.32;
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+.assembly .engine {
+  position: absolute;
+  width: 93cqw;
+  height: auto;
+  overflow: visible;
+  color: var(--accent);
+  left: calc(var(--pivot-x) - 46.5cqw);
+  top: calc(var(--pivot-y) - 36.8cqw);
+}
+.handset {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  position: absolute;
+  left: var(--phone-x);
+  top: var(--phone-y);
+  border-radius: calc(var(--phone-w) * 0.166);
+  padding: 1.44cqw;
+  background: linear-gradient(
+    123deg,
+    var(--muted),
+    var(--metal) 13%,
+    var(--panel) 34%,
+    var(--metal) 57%,
+    var(--muted) 76%,
+    var(--metal) 84%,
+    var(--high)
+  );
+  box-shadow:
+    inset 0 0 0 var(--fine) var(--edge),
+    0 1.2rem 2rem #0007,
+    0 0.25rem 0.5rem #0006;
+  font-size: var(--body);
+}
+.handset:after {
+  content: "";
+  position: absolute;
+  right: -0.43cqw;
+  top: 31%;
+  width: 0.53cqw;
+  height: 13%;
+  background: linear-gradient(var(--dim), var(--metal));
+  border-radius: 1cqw;
+}
+.display {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  background: var(--panel);
+  border-radius: calc(var(--phone-w) * 0.14);
+  box-shadow:
+    0 0 0 0.95cqw #050506,
+    inset 0 0 0 var(--fine) var(--rule);
+}
+.display:after {
+  content: "";
+  position: absolute;
+  width: 34%;
+  bottom: 1.5%;
+  height: 0.7%;
+  border-radius: 1rem;
+  background: var(--muted);
+  left: 33%;
+}
+.display > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 9%;
+  height: 10%;
+  font-size: var(--small);
+  font-weight: 550;
+}
+.display > header i {
+  background: #050506;
+  height: 55%;
+  width: 33%;
+  border-radius: 1rem;
+}
+.display > header svg {
+  height: 1.2em;
+  width: auto;
+}
+.caller,
+.thread {
+  position: absolute;
+  inset: 11% 0 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.caller {
+  padding-top: 10%;
+  transform: translateX(-106%);
+  opacity: 0;
+}
+.caller strong,
+.thread i {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg, var(--metal), var(--high));
+  color: var(--paper);
+  border-radius: 50%;
+  width: 38%;
+  aspect-ratio: 1;
+  font-size: 1.4em;
+  border: var(--fine) solid var(--edge);
+  font-weight: 550;
+}
+.caller h3 {
+  font-size: 1.26em;
+  margin-top: 9%;
+  letter-spacing: -0.035em;
+  font-weight: 560;
+}
+.caller p,
+.customer footer b {
+  display: grid;
+  overflow: hidden;
+}
+.caller p {
+  margin-top: 4%;
+  font-size: 1em;
+  color: var(--cool);
+}
+.caller p b,
+.customer footer i {
+  grid-area: 1/1;
+  font-weight: 500;
+  text-align: center;
+}
+.caller p b + b,
+.customer footer i:first-child {
+  transform: translateY(120%);
+}
+.caller small {
+  color: var(--dim);
+  font-size: var(--small);
+  margin-top: 3%;
+}
+.caller > i {
+  width: 26%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  border-radius: 50%;
+  margin-top: 18%;
+  color: var(--ink);
+  position: relative;
+}
+.caller > i:before,
+.caller > i:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--fine) solid var(--accent);
+  border-radius: 100%;
+  opacity: 0;
+}
+.caller > i svg {
+  width: 50%;
+  height: 50%;
+}
+.notice {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  bottom: 8%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  background: var(--high);
+  border: var(--fine) solid var(--edge);
+  border-radius: 0.9em;
+  padding: 0.7em 0.56em;
+  transform: translateY(170%) scale(0.8);
+  opacity: 0;
+  box-shadow: 0 0.45em 1.6em #0007;
+}
+.notice strong {
+  display: block;
+  font-weight: 600;
+}
+.notice p {
+  font-size: var(--small);
+}
+.notice svg,
+.thread small svg,
+.appointment svg,
+.customer svg {
+  color: var(--accent);
+  flex: none;
+}
+.thread {
+  align-items: stretch;
+  padding: 0 6%;
+  gap: 3%;
+}
+.thread header,
+.thread small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44em;
+}
+.thread header {
+  font-weight: 560;
+  padding-bottom: 6%;
+  border-bottom: var(--fine) solid var(--rule);
+}
+.thread i {
+  width: 22%;
+  font-size: 0.75em;
+}
+.thread small {
+  font-size: var(--small);
+  color: var(--muted);
+}
+.thread p {
+  max-width: 95%;
+  padding: 0.6em 0.7em;
+  line-height: 1.32;
+}
+.thread .outgoing {
+  align-self: flex-end;
+  background: color-mix(in srgb, var(--accent) 18%, var(--panel));
+  border-radius: 1em 1em 0.18em 1em;
+}
+.outgoing em {
+  display: inline-block;
+  font-style: normal;
+}
+.thread .delivered {
+  align-self: flex-end;
+  color: var(--cool);
+  font-size: calc(var(--small) * 0.95);
+  margin-top: -2%;
+}
+.thread .incoming {
+  align-self: flex-start;
+  border-radius: 1em 1em 1em 0.18em;
+  background: var(--high);
+  border: var(--fine) solid var(--rule);
+}
+.customer,
+.appointment {
+  position: absolute;
+  right: 2.5cqw;
+  border: var(--fine) solid var(--edge);
+  border-radius: 1em;
+  background: linear-gradient(135deg, #242528, var(--panel) 96%);
+  box-shadow:
+    inset 0 var(--fine) #ffffff0a,
+    0 0.6em 1.4em #0006;
+  padding: 0.9em 1em;
+  font-size: var(--body);
+}
+.customer {
+  top: 2cqw;
+  width: 44cqw;
+}
+.customer header,
+.appointment header,
+.appointment p,
+.customer footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.customer header {
+  font-size: var(--small);
+  color: var(--muted);
+  margin-bottom: 0.66em;
+}
+.customer header svg,
+.appointment header svg,
+.appointment p svg {
+  width: 1.24em;
+  height: 1.24em;
+}
+.customer strong {
+  font-weight: 580;
+  font-size: 1.08em;
+}
+.customer p {
+  color: var(--muted);
+  font-size: var(--small);
+  margin-top: 0.1em;
+}
+.customer footer {
+  justify-content: space-between;
+  border-top: var(--fine) solid var(--rule);
+  padding-top: 0.58em;
+  margin-top: 0.62em;
+  font-size: var(--small);
+  color: var(--muted);
+}
+.customer footer b {
+  color: var(--cool);
+}
+.appointment {
+  width: 47cqw;
+  top: 59cqw;
+  transform-origin: 45% 0;
+}
+.appointment header {
+  font-weight: 550;
+}
+.appointment header small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--small);
+}
+.appointment ol {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.1em;
+  margin: 0.5em 0 0.65em;
+}
+.appointment li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--small);
+  color: var(--dim);
+  gap: 0.25em;
+}
+.appointment li b {
+  font-weight: 500;
+  border-radius: 50%;
+  width: 1.55em;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+}
+.appointment li:nth-child(2) b {
+  background: var(--accent);
+  color: var(--ink);
+}
+.appointment strong {
+  display: block;
+  border-left: 0.13em solid var(--accent);
+  background: var(--color-accent-muted);
+  padding: 0.38em 0.54em;
+  font-weight: 540;
+  font-size: 0.95em;
+}
+.appointment p {
+  font-size: var(--small);
+  margin-top: 0.62em;
+  color: var(--cool);
+  font-weight: 520;
+}
+.assembly .sample {
+  position: absolute;
+  top: 2%;
+  left: 12%;
+  color: var(--dim);
+  font-size: var(--small);
+  letter-spacing: 0.035em;
+}
+.capture,
+.receipt,
+.time-flight {
+  position: absolute;
+  top: var(--pivot-y);
+  left: var(--pivot-x);
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+}
+.capture,
+.receipt {
+  width: 1.5cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow:
+    0 0 0 0.5cqw var(--accent),
+    0 0 1.5cqw 0.5cqw var(--accent);
+}
+.assembly .time-flight {
+  font-size: var(--body);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.36em 0.8em;
+  border-radius: 0.6em;
+  font-weight: 550;
+}
+@media (min-width: 761px) {
+  .assembly {
+    margin: -6% -3% -5% -4%;
+  }
+  .assembly > section {
+    height: 89cqw;
+    --pivot-x: 56cqw;
+    --pivot-y: 40cqw;
+    --from-x: -38cqw;
+    --from-y: 24cqw;
+    --slot-x: 24cqw;
+    --slot-y: 29cqw;
+    --phone-w: 32cqw;
+    --phone-h: 63cqw;
+    --phone-x: 2cqw;
+    --phone-y: 11cqw;
+    --small: clamp(0.65rem, 1.86cqw, 0.91rem);
+    --body: clamp(0.71rem, 2.18cqw, 1.05rem);
+  }
+  .handset {
+    padding: 1.14cqw;
+  }
+  .display {
+    box-shadow:
+      0 0 0 0.75cqw #050506,
+      inset 0 0 0 var(--fine) var(--rule);
+  }
+  .customer {
+    width: 30cqw;
+    top: 7cqw;
+    right: 2.6cqw;
+  }
+  .appointment {
+    top: 54cqw;
+    width: 34cqw;
+    right: 3cqw;
+  }
+  .assembly .sample {
+    top: auto;
+    bottom: 6%;
+    left: 11%;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .assembly {
+    margin-inline: -4% -6%;
+  }
+  .assembly > section {
+    --phone-w: 36cqw;
+    --phone-h: 70cqw;
+    --phone-x: 1cqw;
+    --phone-y: 8cqw;
+    --pivot-x: 57cqw;
+  }
+  .customer {
+    width: 34cqw;
+    right: 1cqw;
+    top: 3cqw;
+  }
+  .appointment {
+    width: 40cqw;
+    right: 0;
+    top: 54cqw;
+  }
+  .assembly .sample {
+    bottom: 1%;
+  }
+}
+@media (max-width: 365px) {
+  .assembly > section {
+    height: 111cqw;
+    --phone-h: 87cqw;
+  }
+  .customer,
+  .appointment {
+    padding: 0.68em;
+  }
+  .appointment {
+    top: 63cqw;
+    width: 49cqw;
+  }
+  .thread p {
+    padding: 0.5em;
+  }
+}

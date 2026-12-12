@@ -1,0 +1,134 @@
+# pr-axis dev
+
+A Next.js introduction to the software and automation studio. The landing page presents the niche CRM first and keeps design and custom builds together under studio services. [QA and reference audit](QA.md) covers the scope, browser tests and release limits.
+
+## Local setup
+
+Use Node 22.13 or newer and the supplied npm lockfile. Run development and production separately because both use `.next`.
+
+```sh
+npm ci
+npm run dev
+```
+
+For a production check, stop the local development server first.
+
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+npx astryx doctor --built .next
+npm start
+```
+
+Use a local receiver and synthetic data when exercising the form. Production requires `INQUIRY_WEBHOOK_URL` and returns 503 when it is missing. In development the existing route logs submissions locally if the variable is absent. The example environment file lists the configuration names.
+
+## Where to edit
+
+| Source | Purpose |
+| --- | --- |
+| `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Page order, studio introduction, first product, services, AXISS, pilot and next steps |
+| `lib/workspace.ts` | Shared navigation, four illustrative businesses, ten CRM capabilities, eight studio services and five AXISS stages |
+| `components/axis-engine.tsx`, `components/assembly.tsx` | Projected SVG plates and the phone, calendar and contact record built in HTML |
+| `components/product.tsx`, `components/service-scene.tsx` | Accessible business type selection and the 18 finished SVG examples |
+| `components/story-playback.tsx` | One visibility observer and a single playback queue for the page |
+| `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | Call and pilot intent, query prefills, validation, estimates and submission |
+| `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Existing service keys, project bundles and estimate rules |
+| `app/api/inquiry/route.ts` | Existing validation and server-side webhook |
+| `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx` | Metadata, analytics, privacy, menu and section anchors |
+| `app/landing.css` | Import order for the site, banner, stories, workspace, illustrations, form and responsive rules |
+| `app/theme.ts`, `app/pr-axis-dark.css`, `app/globals.css` | Astryx theme, generated tokens and shared route styles |
+
+## Site artwork
+
+The horizontal SVG in `public/pr-axis.svg` labels the home links. The animated center plate uses `public/pr-axis-mark.svg`. The brand and social examples use these same vectors and the square avatar. The studio name stays pr-axis dev in accessible labels, metadata and copy.
+
+The primary browser icon is `public/favicon.ico`. It contains 16, 24, 32, 48, 64, 128 and 256 px images. The old `/favicon.svg` URL serves the matching new mark. Apple devices have a separate 180 px touch icon. The link preview remains at `/axis-studio.png`.
+
+## Motion
+
+The banner runs on a shared 22-second CSS clock. The phone rings, the call is missed, the pivot receives it, a text goes out, a reply returns, the time lands in the calendar and the scene rests before the next call. CSS handles the motion. No frame-by-frame React updates run.
+
+Each small scene has one 4.4-second slot. The main movement finishes within three seconds. The extra time holds the result. Visible scenes play in document order, then remain still. A completed scene can play again after a full exit. An interrupted scene keeps its elapsed time. The tab’s visibility and the system motion preference apply to all stories. With reduced motion, the markup and base CSS show the final outcome. The configurator uses native radio inputs and a polite summary. It never steers the story.
+
+## Inquiry and product access
+
+Both hero actions use the reference inquiry section. A call request adds editable text. The pilot link selects the niche CRM and prepares a message. CRM interest is conveyed in the message so the server’s known selection keys stay intact. The CRM alone produces no estimate. No application account is created here.
+
+Original links such as `/?package=crm#contact` and `/?services=design:brand,build:websites#contact` still load the corresponding project choices. The existing CRM package is a separately scoped project. Keep its pricing separate from product access. The optional `access` prop on `FirstProduct` accepts a verified destination, label and terms together. It is currently unset. The pilot block can later be replaced by an approved result of similar length.
+
+## Existing integrations
+
+Vercel Analytics, Speed Insights and Microsoft Clarity remain in the layout. The form retains Clarity masking and the footer links to privacy. Development and QA should keep production secrets outside the source tree.
+
+Ask Marcus remains available on secondary pages. Its launcher is omitted from the landing page because the existing knowledge base describes the former offer structure. The existing package demos have their own controls and animation code. The sections below document the retained assistant.
+
+### Where things live
+
+| Piece | Path |
+| --- | --- |
+| Route (server only) | `app/api/ask-marcus/route.ts` |
+| Launcher (first-load) | `components/ask-marcus.tsx` |
+| Panel (lazy chunk) | `components/ask-marcus-panel.tsx` |
+| KB retrieval | `lib/ask-marcus/kb.ts` |
+| Intent + quote answers | `lib/ask-marcus/intent.ts` |
+| Free-tier model chain | `lib/ask-marcus/ai.ts` |
+| Hourly limiter | `lib/ask-marcus/limits.ts` |
+| KB snapshot (generated) | `lib/ask-marcus/kb-snapshot.json`, `content/ask-marcus/*.md` |
+
+### Knowledge base
+
+The KB API (`matanguihanbenson/pr-axis-kb-api`) is canonical. The chatbot reads
+it server-side through `KB_API_URL`. The bundled snapshot is the fallback when
+the API cannot be reached, so the site never depends on it being up.
+
+`scripts/kb-snapshot.mjs` regenerates both the markdown snapshot under
+`content/ask-marcus/` and the JSON the route imports. Run it after any KB
+change, and commit the result:
+
+```bash
+node scripts/kb-snapshot.mjs
+```
+
+Nothing is written if the fetch fails.
+
+### Answer order (retrieval-first, mostly $0)
+
+1. Price question, custom build, or two or more services: `lib/quote.ts` prices
+   it, no model call.
+2. A confident keyword hit, or a short question: the entry is returned as
+   written, no model.
+3. No hit at all: "I don't have that in my notes" plus the form. Nothing is
+   invented.
+4. Only open questions with retrieved context reach a model.
+
+### Cost and providers
+
+Tried in order, each one only when its key is set: Groq, Gemini, OpenRouter.
+No SDKs, no paid billing attached; when a free tier is exhausted or a provider
+fails, the route answers with the resting message and the form link.
+
+Default models (override with `GROQ_MODEL`, `GEMINI_MODEL`,
+`OPENROUTER_MODEL`): `openai/gpt-oss-120b` on Groq, `gemini-2.5-flash-lite` on
+Gemini, `meta-llama/llama-3.3-70b-instruct:free` on OpenRouter. Re-check the
+live free-tier limits and model names in each console before relying on them;
+the spec's numbers are illustrative.
+
+### Limits
+
+- 20 messages per visitor per hour, in memory in `lib/ask-marcus/limits.ts`.
+  Vercel runs routes in separate short-lived instances, so this is best-effort,
+  not a guarantee.
+- Burst cooldown in the widget: 3 messages in 10 seconds starts a 15 second
+  cooldown, extended by 10 seconds per further message to a 60 second maximum.
+  Held messages go out as one request. A refresh starts a new session.
+- No conversation is stored. The session id lives in the tab.
+
+### Environment
+
+`.env.local` is gitignored (`.env*` with `!.env.example`); `.env.example` lists
+every name with placeholders. Production and Preview need the same names in
+the Vercel dashboard.
+
+
+

@@ -1,0 +1,84 @@
+.mini {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-width: 0;
+  height: 8.6rem;
+  color: var(--dim);
+  isolation: isolate;
+  overflow: hidden;
+}
+.mini:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grid);
+  background-size: 1.5rem 1.5rem;
+  mask-image: radial-gradient(ellipse, black, transparent 88%);
+}
+.mini svg {
+  display: block;
+  width: 100%;
+  max-width: 14.5rem;
+  max-height: 100%;
+  overflow: visible;
+}
+.mini text {
+  font: 520 14px var(--font-family-body);
+  letter-spacing: -0.018em;
+  fill: var(--paper);
+  stroke: none;
+}
+.mini text:not([text-anchor]) {
+  text-anchor: middle;
+}
+.mini .muted {
+  fill: var(--dim);
+}
+.mini .solid,
+.mini .star,
+.mini .accent {
+  fill: var(--accent);
+  stroke: none;
+}
+.mini .sheet {
+  fill: var(--panel);
+  stroke: var(--metal, var(--edge));
+}
+.mini .blue,
+.mini .pulse,
+.mini .finger,
+.mini .scan {
+  stroke: var(--accent);
+}
+.mini .wash,
+.mini .bar-rise {
+  fill: color-mix(in srgb, var(--panel), var(--accent) 15%);
+  stroke: var(--accent);
+}
+.mini .letter {
+  font-size: 42px;
+  font-weight: 600;
+}
+.mini figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: var(--dim);
+  font-size: 0.685rem;
+  line-height: 1.2;
+  background: var(--ink);
+  padding-inline: 0.25rem;
+}
+.mini .ghost {
+  opacity: 0;
+}
+@media (min-width: 600px) {
+  .mini {
+    height: 9.6rem;
+  }
+  .mini figcaption {
+    right: 0.1rem;
+  }
+}

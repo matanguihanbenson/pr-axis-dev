@@ -1,0 +1,531 @@
+/* A single animationend on the figure advances the queue. Short movements are
+   staggered within that slot. The last second belongs to the completed UI. */
+@media (prefers-reduced-motion: no-preference) {
+  .mini[data-story] {
+    animation: mini-clock 4.4s linear both;
+  }
+  .mini[data-story] svg * {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .mini[data-story]
+    :is(
+      .pulse,
+      .finish,
+      .move-right,
+      .call-first,
+      .after-call,
+      .press,
+      .raise,
+      .slot-in,
+      .settle,
+      .touchpoint,
+      .deal,
+      .merge-up,
+      .merge-down,
+      .log,
+      .duplicate,
+      .combine,
+      .wake,
+      .reminder,
+      .star,
+      .finger,
+      .plug,
+      .fan-left,
+      .fan-right,
+      .front,
+      .grow,
+      .bar-rise,
+      .letter,
+      .mark,
+      .unfold,
+      .refine,
+      .scan,
+      .code,
+      .sketch
+    ) {
+    animation-name: var(--movement, arrive);
+    animation-delay: var(--cue, 0.08s);
+    animation-duration: var(--duration, 0.65s);
+    animation-timing-function: var(--ease);
+    animation-fill-mode: both;
+  }
+  .mini[data-story] .pulse {
+    --movement: pass;
+    --cue: 0.82s;
+    --duration: 0.85s;
+  }
+  .mini[data-story] .finish {
+    --movement: land;
+    --cue: 2.29s;
+  }
+  .mini[data-story] .raise {
+    --cue: 1.05s;
+  }
+  .mini[data-story] .later {
+    --cue: 1.9s;
+  }
+  .mini[data-story] .move-right {
+    --movement: bubble;
+    --cue: 1.2s;
+  }
+  .mini[data-story] .call-first {
+    --movement: call-first;
+    --duration: 0.9s;
+  }
+  .mini[data-story] .after-call {
+    --cue: 0.72s;
+  }
+  .mini[data-story] .press {
+    --movement: pick;
+    --cue: 0.5s;
+  }
+  .mini[data-story] .settle {
+    --movement: settle;
+  }
+  .mini[data-story] .slot-in {
+    --movement: reserve;
+    --cue: 0.98s;
+    --duration: 1.2s;
+  }
+  .mini[data-story] .touchpoint {
+    --movement: message;
+    --cue: 0.9s;
+    --duration: 1.2s;
+  }
+  .mini[data-story] .deal {
+    --movement: deal;
+    --duration: 2.36s;
+  }
+  .mini[data-story] .merge-up {
+    --movement: email;
+    --cue: 0.65s;
+    --duration: 0.98s;
+  }
+  .mini[data-story] .merge-down {
+    --movement: sms;
+    --cue: 1.51s;
+    --duration: 0.88s;
+  }
+  .mini[data-story] .combine {
+    --movement: land;
+    --cue: 1.05s;
+  }
+  .mini[data-story] .duplicate {
+    --movement: merge-a;
+    --duration: 1.34s;
+  }
+  .mini[data-story] .duplicate.second {
+    --movement: merge-b;
+  }
+  .mini[data-story] .wake {
+    --movement: wake;
+    --duration: 2.45s;
+  }
+  .mini[data-story] .reminder {
+    --movement: alarm;
+    --duration: 1.6s;
+    --cue: 0.4s;
+  }
+  .mini[data-story] .log {
+    --movement: collate;
+    --duration: 0.72s;
+    --cue: 0.3s;
+  }
+  .mini[data-story] .line1 {
+    --cue: 0.81s;
+  }
+  .mini[data-story] .line2 {
+    --cue: 1.31s;
+  }
+  .mini[data-story] .line3 {
+    --cue: 1.8s;
+  }
+  .mini[data-story] .combine .log {
+    --cue: 1.35s;
+  }
+  .mini[data-story] .combine .line1 {
+    --cue: 1.72s;
+  }
+  .mini[data-story] .combine .line2 {
+    --cue: 2.1s;
+  }
+  .mini[data-story] .finger {
+    --movement: tap;
+    --cue: 1.13s;
+  }
+  .mini[data-story] .star {
+    --movement: stamp;
+    --duration: 0.32s;
+    --cue: 0.88s;
+  }
+  .mini[data-story] .s1 {
+    --cue: 1s;
+  }
+  .mini[data-story] .s2 {
+    --cue: 1.12s;
+  }
+  .mini[data-story] .s3 {
+    --cue: 1.24s;
+  }
+  .mini[data-story] .s4 {
+    --cue: 1.36s;
+  }
+  .mini[data-story] .plug {
+    --movement: plug;
+    --duration: 0.98s;
+  }
+  .mini[data-story] .grow,
+  .mini[data-story] .bar-rise {
+    --movement: draw;
+    --cue: 0.83s;
+    --duration: 0.93s;
+    transform-origin: left;
+  }
+  .mini[data-story] .bar-rise {
+    --movement: build-bar;
+    transform-origin: bottom;
+    --cue: 1.54s;
+  }
+  .mini[data-story] .bar-rise:nth-child(even) {
+    --cue: 1.78s;
+  }
+  .mini[data-story] .fan-left,
+  .mini[data-story] .fan-right {
+    --movement: fan;
+    --duration: 1.18s;
+    --distance: 62px;
+    --angle: 20deg;
+  }
+  .mini[data-story] .fan-right {
+    --distance: -62px;
+    --angle: -20deg;
+  }
+  .mini[data-story] .front {
+    --movement: land;
+    --cue: 0.45s;
+  }
+  .mini[data-story] .mark {
+    --movement: brand;
+    --duration: 1.18s;
+  }
+  .mini[data-story] .letter {
+    --movement: typeface;
+    --cue: 0.9s;
+    --duration: 0.96s;
+  }
+  .mini[data-story] .code {
+    --movement: flatten;
+    --duration: 1.28s;
+  }
+  .mini[data-story] .unfold {
+    --movement: unfold;
+    --duration: 1.2s;
+    --cue: 0.8s;
+  }
+  .mini[data-story] .refine {
+    --movement: sharpen;
+    --cue: 0.7s;
+    --duration: 1.5s;
+  }
+  .mini[data-story] .sketch {
+    --movement: resolve;
+    --duration: 1.45s;
+  }
+  .mini[data-story] .scan {
+    --movement: scan;
+    --cue: 0.46s;
+    --duration: 1.4s;
+  }
+  .mini[data-story]:not([data-playing]),
+  .mini[data-story]:not([data-playing]) * {
+    animation-play-state: paused;
+  }
+}
+@keyframes mini-clock {
+  from {
+    opacity: 0.999;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.75);
+  }
+}
+@keyframes pass {
+  0% {
+    transform: translateX(-70px);
+    opacity: 0;
+  }
+  53% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(67px) scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes bubble {
+  from {
+    transform: translate(-62px, 27px) scale(0.2);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes call-first {
+  0%,
+  25% {
+    opacity: 1;
+    transform: rotate(-9deg);
+  }
+  52% {
+    transform: rotate(12deg);
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(9px) scale(0.52);
+  }
+}
+@keyframes pick {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scale(0.84);
+  }
+}
+@keyframes settle {
+  from {
+    transform: translateY(8px) rotate(-6deg);
+  }
+}
+@keyframes reserve {
+  0% {
+    transform: translate(-116px, 9px) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-58px, 0) scale(0.8);
+  }
+}
+@keyframes message {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    transform: none;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes deal {
+  0% {
+    opacity: 0;
+    transform: translate(-156px, 4px);
+  }
+  18% {
+    opacity: 1;
+    transform: translateX(-141px);
+  }
+  46%,
+  66% {
+    transform: translateX(-70px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes email {
+  from {
+    opacity: 0;
+    transform: translate(-112px, -53px);
+  }
+  50% {
+    transform: translate(-54px, -24px);
+  }
+}
+@keyframes sms {
+  from {
+    opacity: 0;
+    transform: translate(-112px, -18px);
+  }
+  50% {
+    transform: translate(-54px, -42px);
+  }
+}
+@keyframes merge-a {
+  0%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    transform: translate(58px, 32px) scale(0.52);
+    opacity: 0;
+  }
+}
+@keyframes merge-b {
+  0%,
+  42% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    transform: translate(-58px, -32px) scale(0.52);
+    opacity: 0;
+  }
+}
+@keyframes wake {
+  0%,
+  35% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  80%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes alarm {
+  0% {
+    opacity: 0;
+    transform: translateY(29px);
+  }
+  25%,
+  50% {
+    opacity: 1;
+    transform: translate(-53px, 29px);
+  }
+}
+@keyframes collate {
+  from {
+    opacity: 0;
+    transform: translate(18px, 8px) scale(0.91);
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0.25;
+    transform: scale(0.6) rotate(-18deg);
+  }
+}
+@keyframes tap {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(0.72);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+@keyframes plug {
+  from {
+    transform: translateX(-28px);
+    opacity: 0.15;
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes build-bar {
+  from {
+    transform: scaleY(0.07);
+  }
+}
+@keyframes fan {
+  from {
+    transform: perspective(360px) translateX(var(--distance))
+      rotateY(var(--angle)) scale(0.85);
+  }
+}
+@keyframes brand {
+  from {
+    opacity: 0;
+    transform: translateX(44px) rotate(-108deg) scale(0.35);
+  }
+}
+@keyframes typeface {
+  from {
+    opacity: 0;
+    transform: translateX(-56px) rotate(45deg) scale(0.3);
+  }
+}
+@keyframes flatten {
+  0%,
+  48% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: perspective(290px) rotateX(69deg) scale(0.63);
+  }
+}
+@keyframes unfold {
+  from {
+    transform: perspective(290px) rotateX(69deg) scale(0.63);
+    opacity: 0;
+  }
+}
+@keyframes sharpen {
+  from {
+    transform: scale(0.88);
+    opacity: 0;
+  }
+}
+@keyframes resolve {
+  0%,
+  40% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+}
+@keyframes scan {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(170px);
+    opacity: 0;
+  }
+}
