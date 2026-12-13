@@ -1,5 +1,16 @@
 # pr-axis dev · Landing page QA
 
+## December 13, 2026 · Four-section homepage
+
+The homepage now covers the studio introduction, product preview, custom services and contact. The pilot invitation is part of the product preview. The detailed setup and ten CRM examples live at `/product`. The separate `/crm` package demo retains its original inquiry link and estimate.
+
+- In Edge emulation, the page measured 3,962 CSS pixels at 390 × 844 and 2,899 at 1440 × 900. The previous heights were 7,270 and 4,607. Both pages fit the viewport at 23 widths from 320 through 1920.
+- The local production build passed Next.js compilation, type checking and lint. Automated axe checks reported no violations on either page at the two review sizes. These checks do not cover every accessibility requirement.
+- Checked the mobile menu, keyboard business type selection, editable pilot prefill, draft retention, six homepage animations, ten product examples and reduced motion. All six package routes, privacy and the ICO were reachable.
+- A local test receiver verified ordinary inquiries, pilot requests, the CRM package with a research add-on, a simulated failure and retry. The older service links still select the requested items. No test data was sent to the production webhook.
+
+## Earlier reference audit and release notes
+
 Reviewed December 12, 2026. The implementation is in the v2 workspace. The public website and deployment settings were left unchanged.
 
 ## Reference audit

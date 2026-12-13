@@ -47,6 +47,7 @@
   justify-content: space-between;
   padding-block: 0.92rem;
 }
+.inquiry .fields + label,
 .inquiry details + label,
 .inquiry label + label,
 .inquiry fieldset,
@@ -56,7 +57,7 @@
 }
 .inquiry .fields label,
 .inquiry fieldset label,
-.inquiry .crm-choice {
+.inquiry details > label {
   margin: 0;
 }
 .inquiry fieldset {
@@ -72,7 +73,7 @@
   font-size: 0.875rem !important;
 }
 .inquiry fieldset label,
-.inquiry .crm-choice {
+.inquiry details > label {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -151,9 +152,6 @@
 }
 .inquiry details[open] summary svg {
   transform: rotate(45deg);
-}
-.inquiry .crm-choice {
-  margin-top: 0.6rem;
 }
 .inquiry .picked {
   margin: 0.65rem 0 1.2rem;

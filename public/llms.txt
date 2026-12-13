@@ -1,14 +1,11 @@
 # pr-axis dev
 
-> pr-axis dev is an independent studio working in three services: design, build, and automate. Sites and interfaces are designed, built into working products, and the repeated work around them is automated.
-
-## About
-
-- [pr-axis dev](https://pr-axisdev.com/): The studio site. Describes the three services, how a project runs from inquiry to handover, and starter prices.
+> pr-axis dev builds software for service businesses, including a CRM tailored to each industry, websites, apps and internal tools.
 
 ## Pages
 
-- [Home](https://pr-axisdev.com/): What the studio offers, the services and starter prices, how a project runs, and the inquiry form.
+- [Home](https://pr-axisdev.com/) introduces the CRM, design and development services and the inquiry form.
+- [CRM for service businesses](https://pr-axisdev.com/product) shows sample workspaces, setup and features. Interested businesses can ask about the pilot.
 - [Privacy](https://pr-axisdev.com/privacy): What the inquiry form collects and who processes it.
 - [Launch Package](https://pr-axisdev.com/launch): Demo and contents of the Launch Package.
 - [Branding Package](https://pr-axisdev.com/branding): Demo and contents of the Branding Package.

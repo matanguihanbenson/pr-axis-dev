@@ -1,10 +1,8 @@
-import { Suspense } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { Hero } from "@/components/hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { FirstProduct, Process, Studio, Pilot } from "@/components/studio";
-import { Actions } from "@/components/inquiry-link";
+import { Product, Studio } from "@/components/studio";
 import { StoryPlayback } from "@/components/story-playback";
 
 export default function Home() {
@@ -16,33 +14,20 @@ export default function Home() {
       <SiteHeader />
       <main className="home" id="main">
         <Hero />
-        <FirstProduct />
+        <Product />
         <Studio />
-        <Process />
-        <Pilot />
         <section className="chapter page-shell split" id="contact">
-          <header className="chapter-title closing" id="pricing">
-            <p className="kicker">The next step</p>
-            <h2>Where does work get scattered?</h2>
-            <Actions form />
-            <ol className="rail">
-              <li>
-                Tell us in the form or request a call. We’ll arrange a time by
-                email.
-              </li>
-              <li>
-                We’ll explore your workflow with you and identify the right
-                product or service.
-              </li>
-              <li>
-                You’ll receive a plan with the scope and price confirmed before
-                any work begins.
-              </li>
-            </ol>
+          <header className="chapter-title" id="pricing">
+            <p className="kicker" id="process">
+              Get in touch
+            </p>
+            <h2>What would you like to build?</h2>
+            <p className="blurb">
+              Tell us about your business and what you want to improve. We’ll
+              help you figure out the next step.
+            </p>
           </header>
-          <Suspense fallback={null}>
-            <ContactForm />
-          </Suspense>
+          <ContactForm />
         </section>
       </main>
       <SiteFooter />

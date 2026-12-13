@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Icon } from "./symbol";
 
-import { selectInquiry } from "./inquiry-link";
 import { navigation } from "@/lib/workspace";
 
 export function SiteHeader() {
@@ -71,14 +70,8 @@ export function SiteHeader() {
           <StudioLogo />
         </a>
         <section className="site-header__actions">
-          <a
-            className="nav-cta"
-            href={home + "#contact"}
-            onClick={() => {
-              if (!home) selectInquiry("assessment");
-            }}
-          >
-            Get an assessment <Icon name="up" size={16} />
+          <a className="nav-cta" href={home + "#contact"}>
+            Talk to us <Icon name="up" size={16} />
           </a>
           <button
             className="menu-toggle"

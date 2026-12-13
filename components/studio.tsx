@@ -1,29 +1,29 @@
-import { capabilities, journey, studioServices } from "@/lib/workspace";
+import Link from "next/link";
+import type { SceneId } from "@/lib/workspace";
 import { Configurator } from "./product";
 import { ServiceScene } from "./service-scene";
-import { InquiryLink } from "./inquiry-link";
+import { PilotLink } from "./inquiry-link";
+import { Icon } from "./symbol";
 
-function Examples({ product = false }: { product?: boolean }) {
-  const stories = product ? capabilities : studioServices;
+type Story = readonly [SceneId, string, string, string?];
+
+export function Examples({
+  stories,
+  label,
+  detailed = false,
+}: {
+  stories: readonly Story[];
+  label: string;
+  detailed?: boolean;
+}) {
   return (
     <ul
-      className={product ? "stories features" : "stories projects"}
-      aria-label={product ? "CRM capabilities" : "Design and custom builds"}
+      className={detailed ? "stories features" : "stories highlights"}
+      aria-label={label}
     >
-      {stories.map(([id, title, description]) => (
-        <li
-          key={id}
-          id={
-            id === "ui-ux"
-              ? "design"
-              : id === "websites"
-                ? "build"
-                : id === "automations"
-                  ? "automate"
-                  : undefined
-          }
-        >
-          <ServiceScene id={id} />
+      {stories.map(([scene, title, description, anchor]) => (
+        <li key={scene} id={anchor}>
+          <ServiceScene id={scene} />
           <section>
             <h3>{title}</h3>
             <p>{description}</p>
@@ -34,42 +34,50 @@ function Examples({ product = false }: { product?: boolean }) {
   );
 }
 
-// Supply this only when the destination and public terms are verified together.
-type ProductAccess = { href: URL; label: string; terms: string };
-export function FirstProduct({ access }: { access?: ProductAccess }) {
+export function Product() {
   return (
     <section id="product" className="chapter page-shell">
-      <section className="split" id="demo">
+      <section className="split product-intro" id="demo">
         <header className="chapter-title">
-          <p className="kicker">First product</p>
-          <h2>A niche CRM for service businesses.</h2>
+          <p className="kicker">Our product</p>
+          <h2>One workspace for your business.</h2>
           <p className="blurb">
-            Keep calls, appointments and follow-ups in one workspace that fits
-            your line of work.
+            Our CRM brings customer conversations, bookings and follow-ups
+            together, with steps tailored to your industry.
           </p>
-          <ol className="setup">
-            <li>Create an account and choose your business type.</li>
-            <li>
-              Add a description and logo. Choose from your niche’s default
-              modules up to the included limit.
-            </li>
-            <li>
-              Your workspace sets itself up. It’s ready as soon as your account
-              is verified. You can add paid modules later.
-            </li>
-          </ol>
-          {access && (
-            <footer>
-              <a className="action primary" href={access.href.toString()}>
-                {access.label}
-              </a>
-              <p>{access.terms}</p>
-            </footer>
-          )}
+          <Link className="action" href="/product">
+            Explore the CRM <Icon name="right" size={17} />
+          </Link>
         </header>
         <Configurator />
+        <aside id="pilot" className="pilot">
+          <p>
+            We’re inviting service businesses to try the CRM and share feedback.
+          </p>
+          <PilotLink />
+        </aside>
       </section>
-      <Examples product />
+      <Examples
+        label="What the CRM helps you do"
+        stories={[
+          [
+            "text-back",
+            "Capture missed inquiries",
+            "Text back missed callers so they can tell you what they need.",
+          ],
+          [
+            "booking",
+            "Manage bookings and customers",
+            "Keep each appointment with the customer’s details and history.",
+          ],
+          [
+            "follow-ups",
+            "Automate follow-ups",
+            "Send a reminder when a customer hasn’t replied to a quote.",
+            "automate",
+          ],
+        ]}
+      />
     </section>
   );
 }
@@ -78,49 +86,31 @@ export function Studio() {
   return (
     <section id="services" className="chapter page-shell">
       <header className="chapter-title" id="offer">
-        <p className="kicker">Studio services</p>
-        <h2>Also from the studio.</h2>
-        <p className="blurb">
-          Need a new identity or a custom tool? Bring the screen, site or task
-          you’d like us to design or build.
-        </p>
+        <p className="kicker">Services</p>
+        <h2>Need something built for you?</h2>
       </header>
-      <Examples />
-    </section>
-  );
-}
-
-export function Process() {
-  return (
-    <section id="process" className="chapter page-shell">
-      <header className="chapter-title">
-        <p className="kicker">AXISS</p>
-        <h2>How we work together.</h2>
-      </header>
-      <ol className="process">
-        {journey.map(([letter, label, copy], index) => (
-          <li key={label} aria-current={index === 0 ? "step" : undefined}>
-            <b aria-hidden="true">{letter}</b>
-            <h3>{label}</h3>
-            <p>{copy}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
-export function Pilot() {
-  return (
-    <section className="page-shell pilot" id="pilot">
-      <header>
-        <h2>Help shape the niche CRM.</h2>
-        <p>
-          We’re inviting service businesses to try the CRM in a founding pilot
-          and tell us where it fits their work or falls short.
-        </p>
-      </header>
-      <InquiryLink kind="pilot" form />
+      <Examples
+        label="Custom work"
+        stories={[
+          [
+            "ui-ux",
+            "Design",
+            "Brand identities, graphics and interfaces, from a first concept to a full redesign.",
+            "design",
+          ],
+          [
+            "mobile-apps",
+            "Development",
+            "Websites, web apps and mobile apps for your customers and your team.",
+            "build",
+          ],
+          [
+            "systems",
+            "Internal systems",
+            "Custom tools for the way your team handles orders, schedules and reports.",
+          ],
+        ]}
+      />
     </section>
   );
 }

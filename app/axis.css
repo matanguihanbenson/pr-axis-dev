@@ -43,7 +43,7 @@ a svg {
   flex: none;
 }
 :is(section, main, article, form)[id],
-#pricing {
+:is(#pricing, #process, #offer, #pilot) {
   scroll-margin-top: 4.8rem;
 }
 .skip {
@@ -188,6 +188,7 @@ a svg {
       no-repeat;
 }
 .intro {
+  border-bottom: var(--fine) solid var(--rule);
   position: relative;
   isolation: isolate;
   overflow: clip;
@@ -236,8 +237,7 @@ a svg {
   margin: 1.66rem 0 1.6rem;
   white-space: nowrap;
 }
-.pitch h1 b,
-.closing h2 b {
+.pitch h1 b {
   color: var(--accent);
   font-weight: inherit;
 }

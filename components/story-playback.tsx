@@ -6,7 +6,7 @@ import { useEffect } from "react";
 export function StoryPlayback() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const banner = document.querySelector<HTMLElement>(".assembly")!;
+    const banner = document.querySelector<HTMLElement>(".assembly");
     const scenes = Array.from(
       document.querySelectorAll<HTMLElement>("[data-scene]"),
     );
@@ -16,10 +16,10 @@ export function StoryPlayback() {
 
     function update() {
       const enabled = !document.hidden && !reduce.matches;
-      const hero = visible.has(banner);
-      banner.toggleAttribute("data-playing", enabled && hero);
+      const hero = banner !== null && visible.has(banner);
+      banner?.toggleAttribute("data-playing", enabled && hero);
       if (reduce.matches) {
-        banner.removeAttribute("data-story");
+        banner?.removeAttribute("data-story");
         for (const scene of scenes) {
           scene.removeAttribute("data-story");
           scene.removeAttribute("data-playing");
@@ -73,7 +73,7 @@ export function StoryPlayback() {
       },
       { threshold: [0, 0.4] },
     );
-    observer.observe(banner);
+    if (banner) observer.observe(banner);
     scenes.forEach((scene) => observer.observe(scene));
     document.addEventListener("animationend", complete);
     document.addEventListener("visibilitychange", update);
@@ -84,6 +84,7 @@ export function StoryPlayback() {
       document.removeEventListener("visibilitychange", update);
       reduce.removeEventListener("change", update);
       for (const el of [banner, ...scenes]) {
+        if (!el) continue;
         el.removeAttribute("data-story");
         el.removeAttribute("data-playing");
       }

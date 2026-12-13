@@ -17,7 +17,7 @@ const inter = localFont({
 
 const title = "pr-axis dev | Software and Automation Studio";
 const description =
-  "pr-axis dev builds focused software and automation for service businesses, starting with a niche CRM for inquiries, bookings, messages, and follow-ups.";
+  "pr-axis dev builds software for service businesses. Explore our industry-specific CRM, custom websites, apps and internal tools.";
 
 const shareImage = {
   url: "https://pr-axisdev.com/axis-studio.png",

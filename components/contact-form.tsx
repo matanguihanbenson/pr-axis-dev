@@ -14,58 +14,58 @@ import { PILLARS, formatMoney, serviceKey } from "@/lib/services";
 import { buildQuote } from "@/lib/quote";
 import { Icon } from "./symbol";
 import { Estimate } from "./estimate";
-import { requestEvent, type RequestKind } from "./inquiry-link";
 import { studioServices } from "@/lib/workspace";
 
 const NOT_SURE = "not-sure";
-const call = "I’d like to arrange a call.";
-const pilot = "I’m interested in the founding CRM pilot.";
+const pilot = "I’d like to try the CRM pilot.";
 
-/**
- * Reads ?package= and ?services= after hydration and on client-side navigation,
- * so a link from the pricing cards, a demo page, or Ask Marcus works from the
- * same page as well as from another route. It lives in its own component
- * because useSearchParams needs a Suspense boundary on a statically rendered
- * page. It is mounted before the form fields on purpose: on a fresh load the
- * browser jumps to #contact before React hydrates.
- */
+type InquirySource =
+  | { kind: "package"; slug: string }
+  | { kind: "services"; keys: string[] }
+  | { kind: "pilot" }
+  | { kind: "general" };
+
+// Keep the form in the static HTML so #contact works before hydration.
+// Only the small query reader needs a Suspense boundary.
 function StartFromQuery({
-  onPackage,
-  onServices,
+  onStart,
 }: {
-  onPackage: (slug: string) => void;
-  onServices: (keys: string[]) => void;
+  onStart: (source: InquirySource) => void;
 }) {
   const params = useSearchParams();
   const slug = params.get("package");
   const services = params.get("services");
+  const interest = params.get("interest");
 
   useEffect(() => {
-    if (slug && findPackage(slug)) {
-      onPackage(slug);
-      return;
-    }
-    if (!services) return;
-    const keys = services
+    if (interest === "pilot") return onStart({ kind: "pilot" });
+    if (slug && findPackage(slug)) return onStart({ kind: "package", slug });
+
+    const keys = (services ?? "")
       .split(",")
       .map((key) => key.trim())
       .filter((key) =>
         ESTIMATE_SERVICES.some((service) => service.key === key),
       );
-    if (keys.length > 0) onServices([...new Set(keys)]);
-  }, [slug, services, onPackage, onServices]);
+    onStart(
+      keys.length
+        ? { kind: "services", keys: [...new Set(keys)] }
+        : { kind: "general" },
+    );
+  }, [slug, services, interest, onStart]);
 
   return null;
 }
 
 export function ContactForm() {
-  const [crm, setCrm] = useState(false);
+  const [showOptions, setShowOptions] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [services, setServices] = useState<string[]>([]);
   const [choice, setChoice] = useState<string>(NOT_SURE);
   const [addOns, setAddOns] = useState<string[]>([]);
   const [message, setMessage] = useState("");
+  const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
@@ -73,46 +73,19 @@ export function ContactForm() {
   const packageSlug = choice === NOT_SURE ? null : choice;
   const selectedPackage = packageSlug ? findPackage(packageSlug) : undefined;
 
-  useEffect(() => {
-    const handle = (event: Event) => {
-      const kind = (event as CustomEvent<RequestKind>).detail;
-
-      setMessage((previous) => {
-        const rest = [call, pilot].reduce(
-          (s, prefix) =>
-            s.startsWith(prefix) ? s.slice(prefix.length).trimStart() : s,
-          previous,
-        );
-        return (
-          (kind === "call" ? call + " " : kind === "pilot" ? pilot + " " : "") +
-          rest
-        ).trimStart();
-      });
-      if (kind === "pilot") setCrm(true);
-      setSubmitted(false);
-      setInvalid(null);
-      setError(null);
-    };
-    window.addEventListener(requestEvent, handle);
-    return () => window.removeEventListener(requestEvent, handle);
-  }, []);
-
-  // A package link replaces the current choices: one clear starting point.
-  const startFromPackage = useCallback((slug: string) => {
-    setCrm(false);
-    setChoice(slug);
-    setServices([]);
+  const startInquiry = useCallback((source: InquirySource) => {
+    setShowOptions(source.kind === "package" || source.kind === "services");
+    setChoice(source.kind === "package" ? source.slug : NOT_SURE);
+    setServices(source.kind === "services" ? source.keys : []);
     setAddOns([]);
     setSubmitted(false);
-  }, []);
-
-  // A service link does the same, for a project that fits no package.
-  const startFromServices = useCallback((keys: string[]) => {
-    setChoice(NOT_SURE);
-    setCrm(false);
-    setServices(keys);
-    setAddOns([]);
-    setSubmitted(false);
+    setInvalid(null);
+    setError(null);
+    setMessage((draft) => {
+      if (source.kind !== "pilot") return draft === pilot ? "" : draft;
+      if (draft.startsWith(pilot)) return draft;
+      return draft ? pilot + "\n" + draft : pilot;
+    });
   }, []);
 
   const choosePackage = (value: string) => {
@@ -165,7 +138,7 @@ export function ContactForm() {
       return;
     }
 
-    if (message.trim().length > (crm ? 4990 : 5000)) {
+    if (message.trim().length > 5000) {
       setError("Please shorten the message before sending.");
       return;
     }
@@ -180,9 +153,7 @@ export function ContactForm() {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          message: [crm ? "Niche CRM" : "", message.trim()]
-            .filter(Boolean)
-            .join("\n"),
+          message: message.trim(),
           selections: selections.length ? selections : [NOT_SURE],
           estimate: quote ? { low: quote.low, high: quote.high } : null,
         }),
@@ -198,7 +169,6 @@ export function ContactForm() {
     }
   };
 
-  const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
   const confirmation = useRef<HTMLElement>(null);
   useEffect(() => {
     if (submitted) confirmation.current?.focus();
@@ -211,15 +181,11 @@ export function ContactForm() {
       studioServices.find(([id]) => item.key.endsWith(":" + id))?.[1] ??
       item.name,
   );
-  if (crm) serviceNames.unshift("Niche CRM");
 
   return (
     <>
       <Suspense fallback={null}>
-        <StartFromQuery
-          onPackage={startFromPackage}
-          onServices={startFromServices}
-        />
+        <StartFromQuery onStart={startInquiry} />
       </Suspense>
       {submitted ? (
         <section
@@ -241,14 +207,6 @@ export function ContactForm() {
           data-clarity-mask="true"
           aria-label="Project inquiry"
         >
-          <h3>
-            {message.startsWith(call)
-              ? "Request a call"
-              : message.startsWith(pilot)
-                ? "Pilot inquiry"
-                : "Project inquiry"}
-          </h3>
-
           <section className="fields">
             <label>
               Name
@@ -292,55 +250,50 @@ export function ContactForm() {
               />
             </label>
           </section>
-          <details>
-            <summary>
-              Product or services (optional) <Icon name="plus" size={18} />
-            </summary>
-            <label className="crm-choice">
-              <input
-                type="checkbox"
-                name="need-niche-crm"
-                checked={crm}
-                onChange={(event) => setCrm(event.target.checked)}
-              />
-              Niche CRM
-            </label>
-            {services
-              .filter((key) => key.startsWith("automate:"))
-              .map((key) => (
-                <label key={key}>
-                  <input
-                    type="checkbox"
-                    checked
-                    onChange={() => toggleService(key, false)}
-                  />
-                  {ESTIMATE_SERVICES.find((item) => item.key === key)?.name}
-                </label>
-              ))}
-            {PILLARS.filter((pillar) => pillar.id !== "automate").map(
-              (pillar) => (
-                <fieldset key={pillar.id}>
-                  <legend>{pillar.label}</legend>
-                  {pillar.services.map((service) => {
-                    const key = serviceKey(pillar.id, service.id);
-                    return (
-                      <label key={key}>
-                        <input
-                          type="checkbox"
-                          name={"need-" + service.id}
-                          checked={services.includes(key)}
-                          onChange={(e) => toggleService(key, e.target.checked)}
-                        />
-                        {studioServices.find(
-                          ([id]) => id === service.id,
-                        )?.[1] ?? service.name}
-                      </label>
-                    );
-                  })}
-                </fieldset>
-              ),
-            )}
-          </details>
+          {showOptions && (
+            <details>
+              <summary>
+                Services (optional) <Icon name="plus" size={18} />
+              </summary>
+              {services
+                .filter((key) => key.startsWith("automate:"))
+                .map((key) => (
+                  <label key={key}>
+                    <input
+                      type="checkbox"
+                      checked
+                      onChange={() => toggleService(key, false)}
+                    />
+                    {ESTIMATE_SERVICES.find((item) => item.key === key)?.name}
+                  </label>
+                ))}
+              {PILLARS.filter((pillar) => pillar.id !== "automate").map(
+                (pillar) => (
+                  <fieldset key={pillar.id}>
+                    <legend>{pillar.label}</legend>
+                    {pillar.services.map((service) => {
+                      const key = serviceKey(pillar.id, service.id);
+                      return (
+                        <label key={key}>
+                          <input
+                            type="checkbox"
+                            name={"need-" + service.id}
+                            checked={services.includes(key)}
+                            onChange={(e) =>
+                              toggleService(key, e.target.checked)
+                            }
+                          />
+                          {studioServices.find(
+                            ([id]) => id === service.id,
+                          )?.[1] ?? service.name}
+                        </label>
+                      );
+                    })}
+                  </fieldset>
+                ),
+              )}
+            </details>
+          )}
           {serviceNames.length > 0 && (
             <p className="picked">{serviceNames.join(", ")}</p>
           )}
@@ -382,14 +335,14 @@ export function ContactForm() {
               })}
             </fieldset>
           )}
-          {!crm && !!selections.length && <Estimate selected={selections} />}
+          {!!selections.length && <Estimate selected={selections} />}
           <label>
             Message <small>(optional)</small>
             <textarea
               name="message"
-              maxLength={crm ? 4990 : 5000}
+              maxLength={5000}
               rows={3}
-              placeholder="For a call, include your time zone and availability."
+              placeholder="What would you like help with?"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
             />

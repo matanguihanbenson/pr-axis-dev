@@ -1,6 +1,6 @@
 # pr-axis dev
 
-A Next.js introduction to the software and automation studio. The landing page presents the niche CRM first and keeps design and custom builds together under studio services. [QA and reference audit](QA.md) covers the scope, browser tests and release limits.
+A Next.js introduction to the software and automation studio. The homepage has four sections covering the studio, CRM, custom work and inquiries. The [original reference audit](QA.md) documents the earlier design.
 
 ## Local setup
 
@@ -27,12 +27,13 @@ Use a local receiver and synthetic data when exercising the form. Production req
 
 | Source | Purpose |
 | --- | --- |
-| `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Page order, studio introduction, first product, services, AXISS, pilot and next steps |
-| `lib/workspace.ts` | Shared navigation, four illustrative businesses, ten CRM capabilities, eight studio services and five AXISS stages |
+| `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Introduction, product preview with inline pilot invitation, three services and contact |
+| `app/product/page.tsx` | CRM pilot details, sample workspace, ten feature examples and setup |
+| `lib/workspace.ts` | Shared navigation, four illustrative businesses, ten CRM capabilities, eight individual services used by legacy estimates |
 | `components/axis-engine.tsx`, `components/assembly.tsx` | Projected SVG plates and the phone, calendar and contact record built in HTML |
-| `components/product.tsx`, `components/service-scene.tsx` | Accessible business type selection and the 18 finished SVG examples |
+| `components/product.tsx`, `components/service-scene.tsx` | Accessible business type selection and the SVG examples shared by both pages |
 | `components/story-playback.tsx` | One visibility observer and a single playback queue for the page |
-| `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | Call and pilot intent, query prefills, validation, estimates and submission |
+| `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | General inquiries, editable pilot message, package and service prefills, validation, estimates and submission |
 | `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Existing service keys, project bundles and estimate rules |
 | `app/api/inquiry/route.ts` | Existing validation and server-side webhook |
 | `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx` | Metadata, analytics, privacy, menu and section anchors |
@@ -53,15 +54,15 @@ Each small scene has one 4.4-second slot. The main movement finishes within thre
 
 ## Inquiry and product access
 
-Both hero actions use the reference inquiry section. A call request adds editable text. The pilot link selects the niche CRM and prepares a message. CRM interest is conveyed in the message so the server’s known selection keys stay intact. The CRM alone produces no estimate. No application account is created here.
+“Explore our work” scrolls to the CRM preview. “Talk to us” takes visitors to the name, email and message fields. Both pilot links use /?interest=pilot#contact to prepare an editable message. The CRM pilot carries no estimate. Asking about it does not create an account.
 
-Original links such as `/?package=crm#contact` and `/?services=design:brand,build:websites#contact` still load the corresponding project choices. The existing CRM package is a separately scoped project. Keep its pricing separate from product access. The optional `access` prop on `FirstProduct` accepts a verified destination, label and terms together. It is currently unset. The pilot block can later be replaced by an approved result of similar length.
+Original links such as `/?package=crm#contact` and `/?services=design:brand,build:websites#contact` still load the corresponding project choices. The existing CRM package is a separately scoped project. Keep its pricing separate from product access. The service picker and estimate controls appear only for valid package or service links.
 
 ## Existing integrations
 
 Vercel Analytics, Speed Insights and Microsoft Clarity remain in the layout. The form retains Clarity masking and the footer links to privacy. Development and QA should keep production secrets outside the source tree.
 
-Ask Marcus remains available on secondary pages. Its launcher is omitted from the landing page because the existing knowledge base describes the former offer structure. The existing package demos have their own controls and animation code. The sections below document the retained assistant.
+The homepage and CRM detail page omit the Ask Marcus launcher because its knowledge base covers the former offer structure. Other routes retain it. The existing package demos have their own controls and animation code. The sections below document the retained assistant.
 
 ### Where things live
 

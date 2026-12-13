@@ -1,8 +1,6 @@
 export const navigation = [
-  ["top", "Studio"],
-  ["product", "Niche CRM"],
-  ["services", "Studio services"],
-  ["process", "AXISS"],
+  ["product", "Product"],
+  ["services", "Services"],
 ] as const;
 
 // These are examples, not a list of available plans or an included module count.
@@ -143,11 +141,3 @@ export const studioServices = [
 ] as const;
 
 export type SceneId = (typeof capabilities | typeof studioServices)[number][0];
-
-export const journey = [
-  ["A", "Attract", "You’re here. See what fits."],
-  ["X", "Explore", "Bring one task that slows you down."],
-  ["I", "Identify", "Match it to the CRM, a design or a build."],
-  ["S", "Show", "See the workspace or review a project plan."],
-  ["S", "Start", "Set up the CRM yourself or start the agreed work."],
-] as const;
