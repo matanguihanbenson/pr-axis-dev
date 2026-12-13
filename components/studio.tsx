@@ -1,6 +1,7 @@
+import { AxisLabel } from "@/components/axis-label";
 import Link from "next/link";
 import type { SceneId } from "@/lib/workspace";
-import { Configurator } from "./product";
+import { CrmFilm } from "./product";
 import { ServiceScene } from "./service-scene";
 import { PilotLink } from "./inquiry-link";
 import { Icon } from "./symbol";
@@ -39,45 +40,25 @@ export function Product() {
     <section id="product" className="chapter page-shell">
       <section className="split product-intro" id="demo">
         <header className="chapter-title">
-          <p className="kicker">Our product</p>
-          <h2>One workspace for your business.</h2>
+          <AxisLabel id="automate">Our product</AxisLabel>
+          <h2>A CRM that fits how you work.</h2>
           <p className="blurb">
-            Our CRM brings customer conversations, bookings and follow-ups
-            together, with steps tailored to your industry.
+            Choose your industry and the tools you need. Your CRM brings
+            customer details, bookings and follow-ups into one place.
           </p>
           <Link className="action" href="/product">
-            Explore the CRM <Icon name="right" size={17} />
+            Explore CRM features <Icon name="right" size={17} />
           </Link>
         </header>
-        <Configurator />
+        <CrmFilm />
         <aside id="pilot" className="pilot">
           <p>
             We’re inviting service businesses to try the CRM and share feedback.
+            Tell us what you do to see if the pilot fits.
           </p>
           <PilotLink />
         </aside>
       </section>
-      <Examples
-        label="What the CRM helps you do"
-        stories={[
-          [
-            "text-back",
-            "Capture missed inquiries",
-            "Text back missed callers so they can tell you what they need.",
-          ],
-          [
-            "booking",
-            "Manage bookings and customers",
-            "Keep each appointment with the customer’s details and history.",
-          ],
-          [
-            "follow-ups",
-            "Automate follow-ups",
-            "Send a reminder when a customer hasn’t replied to a quote.",
-            "automate",
-          ],
-        ]}
-      />
     </section>
   );
 }
@@ -86,7 +67,7 @@ export function Studio() {
   return (
     <section id="services" className="chapter page-shell">
       <header className="chapter-title" id="offer">
-        <p className="kicker">Services</p>
+        <AxisLabel>Services</AxisLabel>
         <h2>Need something built for you?</h2>
       </header>
       <Examples

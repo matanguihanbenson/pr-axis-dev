@@ -3,54 +3,6 @@ export const navigation = [
   ["services", "Services"],
 ] as const;
 
-// These are examples, not a list of available plans or an included module count.
-export const examples = [
-  {
-    name: "HVAC",
-    person: "Alex Morgan",
-    job: "AC not cooling",
-    label: "Service request",
-    booking: "AC service",
-    slot: "Tue, Jun 16 · 10 AM ET",
-    stages: ["Inquiry", "Estimate", "Scheduled", "On site", "Complete"],
-    tools: ["Contacts", "Booking", "Reviews"],
-    next: "Send the arrival window",
-  },
-  {
-    name: "Cleaning",
-    person: "Jamie Lee",
-    job: "Weekly house clean",
-    label: "Quote",
-    booking: "First clean",
-    slot: "Wed, Jun 17 · 9 AM PT",
-    stages: ["Quote", "Walkthrough", "First clean", "Complete", "Recurring"],
-    tools: ["Pipeline", "Booking", "Follow-ups"],
-    next: "Confirm the next clean",
-  },
-  {
-    name: "Dental",
-    person: "Sam Ellis",
-    job: "New patient exam",
-    label: "Patient inquiry",
-    booking: "Dental exam",
-    slot: "Thu, Jun 18 · 2 PM BST",
-    stages: ["Inquiry", "Consultation", "Exam", "Treatment", "Recall"],
-    tools: ["Contacts", "Messaging", "Follow-ups"],
-    next: "Schedule a recall visit",
-  },
-  {
-    name: "Plumbing",
-    person: "Taylor Reed",
-    job: "Leaking kitchen sink",
-    label: "Callout",
-    booking: "Repair visit",
-    slot: "Fri, Jun 19 · 8 AM AEST",
-    stages: ["Callout", "Dispatch", "Repair visit", "Complete", "Review"],
-    tools: ["Messaging", "Booking", "Reviews"],
-    next: "Text the arrival time",
-  },
-];
-
 export const capabilities = [
   [
     "text-back",

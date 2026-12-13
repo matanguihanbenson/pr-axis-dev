@@ -90,7 +90,6 @@ export function Assembly({ children }: { children: React.ReactNode }) {
         <i className="capture" />
         <i className="receipt" />
         <b className="time-flight">10 AM</b>
-        <small className="sample">Sample data</small>
       </section>
     </figure>
   );

@@ -1,3 +1,4 @@
+import { AxisLabel } from "@/components/axis-label";
 import { ContactForm } from "@/components/contact-form";
 import { Hero } from "@/components/hero";
 import { SiteFooter } from "@/components/site-footer";
@@ -18,13 +19,11 @@ export default function Home() {
         <Studio />
         <section className="chapter page-shell split" id="contact">
           <header className="chapter-title" id="pricing">
-            <p className="kicker" id="process">
-              Get in touch
-            </p>
-            <h2>What would you like to build?</h2>
+            <AxisLabel id="process">Get in touch</AxisLabel>
+            <h2>How can we help?</h2>
             <p className="blurb">
-              Tell us about your business and what you want to improve. We’ll
-              help you figure out the next step.
+              Tell us about your project or ask about the CRM pilot. We’ll
+              follow up by email.
             </p>
           </header>
           <ContactForm />

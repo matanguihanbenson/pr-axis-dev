@@ -61,24 +61,11 @@
   font-size: 42px;
   font-weight: 600;
 }
-.mini figcaption {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  color: var(--dim);
-  font-size: 0.685rem;
-  line-height: 1.2;
-  background: var(--ink);
-  padding-inline: 0.25rem;
-}
 .mini .ghost {
   opacity: 0;
 }
 @media (min-width: 600px) {
   .mini {
     height: 9.6rem;
-  }
-  .mini figcaption {
-    right: 0.1rem;
   }
 }

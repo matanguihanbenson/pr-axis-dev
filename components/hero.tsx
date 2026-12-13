@@ -1,3 +1,4 @@
+import { AxisLabel } from "@/components/axis-label";
 import { Engine } from "./axis-engine";
 import { Assembly } from "./assembly";
 import { Icon } from "./symbol";
@@ -7,19 +8,19 @@ export function Hero() {
     <section className="intro" id="top">
       <section className="page-shell intro-layout">
         <header className="pitch">
-          <p className="kicker">Software and automation studio</p>
+          <AxisLabel>Software and automation studio</AxisLabel>
           <h1>
             You bring
             <br /> the idea,
             <br /> we build it<b>.</b>
           </h1>
           <p className="lead">
-            We build software that helps service businesses manage customers,
-            automate everyday work and run more efficiently.
+            We build websites, apps and a CRM that helps service businesses turn
+            inquiries into bookings.
           </p>
           <nav className="actions" aria-label="Get started">
             <a className="action primary" href="#product">
-              Explore our work <Icon name="down" size={17} />
+              See the CRM <Icon name="down" size={17} />
             </a>
             <a className="action" href="#contact">
               Talk to us <Icon name="up" size={17} />

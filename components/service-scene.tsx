@@ -579,14 +579,6 @@ export function ServiceScene({ id }: { id: SceneId }) {
         <circle cx="108" cy="62" r="4" className="pulse ghost" />
         <Part id={id} />
       </svg>
-      {(id === "text-back" ||
-        id === "lead-capture" ||
-        id === "pipeline" ||
-        id === "booking" ||
-        id === "messaging" ||
-        id === "contacts" ||
-        id === "reporting" ||
-        id === "reviews") && <figcaption>Sample data</figcaption>}
     </figure>
   );
 }

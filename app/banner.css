@@ -388,14 +388,6 @@
   color: var(--cool);
   font-weight: 520;
 }
-.assembly .sample {
-  position: absolute;
-  top: 2%;
-  left: 12%;
-  color: var(--dim);
-  font-size: var(--small);
-  letter-spacing: 0.035em;
-}
 .capture,
 .receipt,
 .time-flight {
@@ -461,11 +453,6 @@
     width: 34cqw;
     right: 3cqw;
   }
-  .assembly .sample {
-    top: auto;
-    bottom: 6%;
-    left: 11%;
-  }
 }
 @media (min-width: 761px) and (max-width: 980px) {
   .assembly {
@@ -487,9 +474,6 @@
     width: 40cqw;
     right: 0;
     top: 54cqw;
-  }
-  .assembly .sample {
-    bottom: 1%;
   }
 }
 @media (max-width: 365px) {

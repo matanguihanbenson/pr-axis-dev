@@ -28,10 +28,12 @@ Use a local receiver and synthetic data when exercising the form. Production req
 | Source | Purpose |
 | --- | --- |
 | `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Introduction, product preview with inline pilot invitation, three services and contact |
-| `app/product/page.tsx` | CRM pilot details, sample workspace, ten feature examples and setup |
-| `lib/workspace.ts` | Shared navigation, four illustrative businesses, ten CRM capabilities, eight individual services used by legacy estimates |
+| `app/product/page.tsx` | CRM pilot details, dental walkthrough, ten feature examples and setup |
+| `lib/workspace.ts` | Shared navigation, ten CRM capabilities, eight individual services used by legacy estimates |
 | `components/axis-engine.tsx`, `components/assembly.tsx` | Projected SVG plates and the phone, calendar and contact record built in HTML |
-| `components/product.tsx`, `components/service-scene.tsx` | Accessible business type selection and the SVG examples shared by both pages |
+| `components/product.tsx`, `components/crm-film-motion.ts` | SVG business examples and the onboarding and module tour timelines |
+| `components/axis-label.tsx` | Three-layer Axis artwork shared by section labels and the CRM replay |
+| `components/service-scene.tsx` | Individual feature and service illustrations |
 | `components/story-playback.tsx` | One visibility observer and a single playback queue for the page |
 | `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | General inquiries, editable pilot message, package and service prefills, validation, estimates and submission |
 | `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Existing service keys, project bundles and estimate rules |
@@ -50,11 +52,13 @@ The primary browser icon is `public/favicon.ico`. It contains 16, 24, 32, 48, 64
 
 The banner runs on a shared 22-second CSS clock. The phone rings, the call is missed, the pivot receives it, a text goes out, a reply returns, the time lands in the calendar and the scene rests before the next call. CSS handles the motion. No frame-by-frame React updates run.
 
-Each small scene has one 4.4-second slot. The main movement finishes within three seconds. The extra time holds the result. Visible scenes play in document order, then remain still. A completed scene can play again after a full exit. An interrupted scene keeps its elapsed time. The tab’s visibility and the system motion preference apply to all stories. With reduced motion, the markup and base CSS show the final outcome. The configurator uses native radio inputs and a polite summary. It never steers the story.
+Each small scene has one 4.4-second slot. The main movement finishes within three seconds. The extra time holds the result. Visible scenes play in document order, then remain still. A completed scene can play again after a full exit. An interrupted scene keeps its elapsed time. The tab’s visibility and the system motion preference apply to all stories. With reduced motion, the markup and base CSS show the final outcome.
+
+The homepage CRM demo follows a cleaning business in Austin, Texas through profile entry, industry search, module selection and a customer visit. Animated suggestions narrow to Home cleaning as the search fills in. The product page starts at module selection and follows a dental appointment instead. Both are illustrative examples. The module combinations do not define a plan or a list of supported industries. The demos use SVG and the Web Animations API. Each tour repeats through a shared Axis transition while in view. Scrolling away or hiding the tab pauses playback. The final record and an accessible summary are available without motion.
 
 ## Inquiry and product access
 
-“Explore our work” scrolls to the CRM preview. “Talk to us” takes visitors to the name, email and message fields. Both pilot links use /?interest=pilot#contact to prepare an editable message. The CRM pilot carries no estimate. Asking about it does not create an account.
+“See the CRM” scrolls to the CRM preview. “Talk to us” takes visitors to the name, email and message fields. Both pilot links use /?interest=pilot#contact to prepare an editable message. The CRM pilot carries no estimate. Asking about it does not create an account.
 
 Original links such as `/?package=crm#contact` and `/?services=design:brand,build:websites#contact` still load the corresponding project choices. The existing CRM package is a separately scoped project. Keep its pricing separate from product access. The service picker and estimate controls appear only for valid package or service links.
 

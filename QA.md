@@ -1,6 +1,16 @@
 # pr-axis dev · Landing page QA
 
-## December 13, 2026 · Four-section homepage
+## December 13, 2026 · CRM animation preview
+
+The new preview replaces the four industry tabs and three repeated homepage feature examples. The cleaning and dental businesses are fictional. Their module choices illustrate how the tools work together and do not specify availability, prices or plan limits.
+
+- The homepage walkthrough runs for 33.5 seconds. The product page starts with module selection and runs for 22.75 seconds. Both hold briefly on the completed record and loop through the Axis mark while in view. Visitors can follow the links at any time.
+- The production build passed compilation, type checking and lint. At 390 × 844 and 1440 × 900 in Edge emulation, the homepage measured 3,441 and 2,674 CSS pixels respectively. Controls fit across 23 tested widths from 320 to 1920. Automated axe checks found no violations on either page at the phone and desktop sizes.
+- Checked the centered mobile layout, left-aligned services and Axis labels. The onboarding animation shows Austin, Texas in Central Time. Suggestions narrow from four industries to four home services and finally to Home cleaning.
+- Checked the module transition, customer record, pipeline, booking, follow-up and replay frames. Both films paused offscreen and in a simulated hidden tab, resumed, yielded to the small illustrations and showed the finished record with reduced motion. The public demo is illustrative and cannot create an account.
+- Checked the main anchors and keyboard menu, the pilot links and existing drafts, service and package selections, favicon, privacy and demo routes. The local test receiver confirmed ordinary and pilot inquiries, validation, a simulated failure and retry. No live inquiries were sent.
+
+## December 13, 2026 · Earlier four-section homepage
 
 The homepage now covers the studio introduction, product preview, custom services and contact. The pilot invitation is part of the product preview. The detailed setup and ten CRM examples live at `/product`. The separate `/crm` package demo retains its original inquiry link and estimate.
 

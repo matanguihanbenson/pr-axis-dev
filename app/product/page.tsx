@@ -1,6 +1,7 @@
+import { AxisLabel } from "@/components/axis-label";
 import type { Metadata } from "next";
 import { PilotLink } from "@/components/inquiry-link";
-import { Configurator } from "@/components/product";
+import { CrmFilm } from "@/components/product";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { StoryPlayback } from "@/components/story-playback";
@@ -9,7 +10,7 @@ import { capabilities } from "@/lib/workspace";
 
 const title = "CRM for service businesses | pr-axis dev";
 const description =
-  "Explore sample workspaces for HVAC, cleaning, dental and plumbing businesses. See how the CRM handles inquiries, bookings and follow-ups, and ask about the pilot.";
+  "See how the CRM helps service businesses manage inquiries, bookings and follow-ups. Explore the features and ask about the pilot.";
 const url = "https://pr-axisdev.com/product";
 const images = ["https://pr-axisdev.com/axis-studio.png"];
 
@@ -38,11 +39,12 @@ export default function ProductPage() {
       <main className="home product-page" id="main">
         <section className="chapter page-shell split" id="top">
           <header className="chapter-title">
-            <p className="kicker">CRM pilot</p>
+            <AxisLabel>CRM pilot</AxisLabel>
             <h1>A CRM tailored to your industry.</h1>
             <p className="blurb">
-              Follow each customer from the first call to the next appointment.
-              Pick a business type to see how the workspace changes.
+              See how a dental practice can turn a patient inquiry into a booked
+              exam with a reminder. Your business can choose its own combination
+              of tools.
             </p>
             <p className="blurb">
               We’re inviting service businesses to try the CRM and share
@@ -50,18 +52,18 @@ export default function ProductPage() {
             </p>
             <PilotLink primary />
           </header>
-          <Configurator />
+          <CrmFilm sample="dental" />
         </section>
         <section className="chapter page-shell">
           <header className="chapter-title">
-            <p className="kicker">Features</p>
+            <AxisLabel>Features</AxisLabel>
             <h2>From inquiry to follow-up.</h2>
           </header>
           <Examples stories={capabilities} label="CRM capabilities" detailed />
         </section>
         <section className="chapter page-shell split">
           <header className="chapter-title">
-            <p className="kicker">Setup</p>
+            <AxisLabel>Setup</AxisLabel>
             <h2>How your workspace takes shape.</h2>
           </header>
           <ol className="setup">
