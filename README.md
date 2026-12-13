@@ -28,7 +28,7 @@ Set server-only variables in the project's ignored `.env` file. Vercel needs its
 | Variable | Purpose |
 | --- | --- |
 | `RESEND_API_KEY` | Resend sending key authorized for the verified pr-axisdev.com domain |
-| `INQUIRY_TO_EMAIL` | One monitored team inbox. Visitors who reply to the receipt will see this address. |
+| `INQUIRY_TO_EMAIL` | Private inbox for team notifications. Replies to visitor confirmations go to `hello@pr-axisdev.com`. |
 | `PLATFORM_EMAIL_FROM` | Optional sender. Use `"pr-axis <no-reply@pr-axisdev.com>"`. The display name is always pr-axis. |
 
 A submission sends one Resend batch with a team notification and a visitor confirmation. The team can reply directly to the visitor. Both messages share a reference. Only the team receives the submitted message, name and estimated costs. An unchanged retry reuses the same delivery key. The rate limit operates per server instance.

@@ -118,7 +118,7 @@ export function inquiryEmails(
   const receipt = {
     from: sender,
     to: [email],
-    reply_to: inbox,
+    reply_to: "hello@pr-axisdev.com",
     subject: receiptSubject,
     text: [
       "pr-axis · #" + reference,
