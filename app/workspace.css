@@ -64,6 +64,18 @@
   line-height: 1.45;
   max-width: 39rem;
 }
+#faq .chapter-title {
+  align-self: start;
+}
+.questions {
+  min-width: 0;
+}
+.questions button[aria-expanded="true"] {
+  color: var(--accent);
+}
+.questions button:focus-visible {
+  outline-offset: 0;
+}
 .setup {
   display: grid;
   gap: 0.72rem;
@@ -322,7 +334,7 @@
 }
 @media (max-width: 760px) {
   .pitch,
-  .home .chapter:not(#services) > .chapter-title,
+  .home .chapter > .chapter-title,
   .product-intro .chapter-title,
   .pilot,
   .inquiry,
@@ -330,14 +342,14 @@
     text-align: center;
   }
   .pitch .kicker,
-  .home .chapter:not(#services) .kicker {
+  .home .chapter .kicker {
     justify-content: center;
     flex-direction: column;
     gap: 0.42rem;
     font-size: 0.66rem;
   }
   .pitch .kicker svg,
-  .home .chapter:not(#services) .kicker svg {
+  .home .chapter .kicker svg {
     width: 4.25rem;
   }
   .pitch .lead,

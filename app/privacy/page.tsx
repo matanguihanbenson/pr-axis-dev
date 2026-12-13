@@ -32,17 +32,15 @@ export default function PrivacyPage() {
 
         <h2 className="h2">The short version</h2>
         <p className="p">
-          The form is the only place you give us information. It comes to us
-          directly. We do not sell it, and we do not share it with anyone else.
+          We use your inquiry to understand your project and contact you. We
+          do not sell your personal information.
         </p>
 
         <h2 className="h2">The inquiry form</h2>
         <p className="p">
-          The form asks for your name, your email address, the services you are
-          interested in, and an optional message. We use those details to reply
-          and to work out what you need. We keep them only while that
-          conversation is going, and we delete them when they are no longer
-          needed.
+          The form collects your name, email address, optional message and any
+          services you select. We use Resend to deliver your inquiry to our team
+          and send a confirmation to your email address.
         </p>
         <p className="p">
           The form is not connected to a newsletter and it does not create an

@@ -1,5 +1,6 @@
 import { AxisLabel } from "@/components/axis-label";
 import { ContactForm } from "@/components/contact-form";
+import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -17,6 +18,17 @@ export default function Home() {
         <Hero />
         <Product />
         <Studio />
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="chapter page-shell split"
+        >
+          <header className="chapter-title">
+            <AxisLabel>Before you start</AxisLabel>
+            <h2 id="faq-title">Frequently asked questions.</h2>
+          </header>
+          <Faq />
+        </section>
         <section className="chapter page-shell split" id="contact">
           <header className="chapter-title" id="pricing">
             <AxisLabel id="process">Get in touch</AxisLabel>

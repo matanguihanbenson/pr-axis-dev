@@ -1,27 +1,23 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { ESTIMATE_SERVICES } from "@/lib/estimate-helpers";
 import { findAddOn, findPackage } from "@/lib/packages";
+import { buildQuote } from "@/lib/quote";
+import { inquiryEmails, type Inquiry } from "@/lib/inquiry-mail";
 
-type Inquiry = {
-  name: string;
-  email: string;
-  message?: string;
-  selections: string[];
-  estimate: { low: number; high: number } | null;
-};
+// Accept only a single mailbox, never a list or a header supplied by the form.
+const mailbox =
+  /^[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i;
+function isMailbox(address: string) {
+  return (
+    address.length <= 254 &&
+    mailbox.test(address) &&
+    !address.startsWith(".") &&
+    !address.includes("..") &&
+    !address.includes(".@")
+  );
+}
 
-const LIMITS = {
-  name: 120,
-  email: 254,
-  message: 5000,
-  selections: 30,
-  selectionKey: 120,
-  price: 1_000_000,
-};
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-/** Only keys the form can produce reach the webhook. */
 function isKnownSelection(key: string) {
   if (key === "not-sure") return true;
   if (key.startsWith("package:")) return Boolean(findPackage(key.slice(8)));
@@ -29,116 +25,132 @@ function isKnownSelection(key: string) {
   return ESTIMATE_SERVICES.some((service) => service.key === key);
 }
 
-function readPrice(value: unknown): number | null {
-  if (typeof value !== "number" || !Number.isFinite(value)) return null;
-  if (value < 0 || value > LIMITS.price) return null;
-  return Math.round(value);
-}
-
 function validate(body: unknown): Inquiry | null {
   if (!body || typeof body !== "object") return null;
   const data = body as Record<string, unknown>;
-
   const name = typeof data.name === "string" ? data.name.trim() : "";
   const email = typeof data.email === "string" ? data.email.trim() : "";
   const message = typeof data.message === "string" ? data.message.trim() : "";
-
-  if (!name || name.length > LIMITS.name) return null;
-  if (!EMAIL.test(email) || email.length > LIMITS.email) return null;
-  if (message.length > LIMITS.message) return null;
-
-  if (!Array.isArray(data.selections)) return null;
-  // Cap the raw array before deduplicating, so a huge body is rejected cheaply.
-  if (data.selections.length > LIMITS.selections) return null;
-  const selections = [
-    ...new Set(
-      data.selections.filter(
-        (item): item is string =>
-          typeof item === "string" && item.length <= LIMITS.selectionKey,
-      ),
-    ),
-  ];
-  if (selections.length === 0 || selections.length > LIMITS.selections) {
+  if (!name || name.length > 120 || /[\r\n]/.test(name)) return null;
+  if (!isMailbox(email) || message.length > 5000) return null;
+  const picks = data.selections;
+  if (!Array.isArray(picks) || !picks.length || picks.length > 30) return null;
+  if (
+    !picks.every(
+      (key) =>
+        typeof key === "string" && key.length <= 120 && isKnownSelection(key),
+    )
+  )
     return null;
-  }
-  if (!selections.every(isKnownSelection)) return null;
-
-  let estimate: Inquiry["estimate"] = null;
-  const raw = data.estimate;
-  if (raw && typeof raw === "object") {
-    const low = readPrice((raw as Record<string, unknown>).low);
-    const high = readPrice((raw as Record<string, unknown>).high);
-    if (low !== null && high !== null && low <= high) estimate = { low, high };
-  }
-
-  return { name, email, message, selections, estimate };
+  return { name, email, message, selections: [...new Set<string>(picks)] };
 }
 
+const digest = (value: string) =>
+  createHash("sha256").update(value).digest("hex");
+
+// A bounded per-instance throttle protects the public confirmation endpoint.
+// A repeated submission uses the same Resend key even across server instances.
+const recent = new Map<string, { until: number; ids: Set<string> }>();
+function limited(key: string, id: string, max: number) {
+  const now = Date.now();
+  const found = recent.get(key);
+  if (found && found.until > now) {
+    if (found.ids.has(id)) return false;
+    if (found.ids.size >= max) return true;
+    found.ids.add(id);
+  } else {
+    if (recent.size >= 4096) recent.delete(recent.keys().next().value!);
+    recent.set(key, { until: now + 10 * 60_000, ids: new Set([id]) });
+  }
+  return false;
+}
+
+const fail = (status: number) => NextResponse.json({ ok: false }, { status });
+
 export async function POST(request: Request) {
-  let body: unknown;
+  if (
+    request.headers.get("content-type")?.split(";")[0].trim() !==
+    "application/json"
+  )
+    return fail(415);
+  if (request.headers.get("sec-fetch-site") === "cross-site") return fail(403);
+  if (Number(request.headers.get("content-length")) > 48_000) return fail(413);
+  let body;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json(
-      { ok: false, message: "Send the inquiry as JSON." },
-      { status: 400 },
-    );
+    return fail(400);
   }
-
   const inquiry = validate(body);
-  if (!inquiry) {
-    return NextResponse.json(
-      { ok: false, message: "Add a name, a valid email, and a selection." },
-      { status: 422 },
-    );
-  }
+  if (!inquiry) return fail(422);
 
-  const payload = {
-    ...inquiry,
-    receivedAt: new Date().toISOString(),
-  };
-
-  const webhook = process.env.INQUIRY_WEBHOOK_URL;
-
-  // Without a destination the form must not fake a send. In development the
-  // inquiry is logged so the flow can be tested end to end.
-  if (!webhook) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[inquiry] captured in development:", JSON.stringify(payload));
-      return NextResponse.json({ ok: true, delivery: "development-log" });
-    }
-    return NextResponse.json(
-      {
-        ok: false,
-        message: "Sending is not connected yet. Set INQUIRY_WEBHOOK_URL.",
-      },
-      { status: 503 },
-    );
-  }
-
+  const key = process.env.RESEND_API_KEY?.trim();
+  const inbox = process.env.INQUIRY_TO_EMAIL?.trim() ?? "";
+  const webhook = process.env.INQUIRY_WEBHOOK_URL?.trim();
   try {
+    if (key && isMailbox(inbox)) {
+      const id = digest(
+        JSON.stringify([
+          inbox,
+          inquiry,
+          typeof body.requestId === "string" ? body.requestId.slice(0, 64) : "",
+        ]),
+      );
+      const ip = process.env.VERCEL ? request.headers.get("x-real-ip") : null;
+      if (
+        (ip && limited(digest(ip), id, 12)) ||
+        limited(digest(inquiry.email.toLowerCase()), id, 3)
+      )
+        return fail(429);
+      const emails = inquiryEmails(
+        inquiry,
+        inbox,
+        id.slice(0, 8).toUpperCase(),
+      );
+      const response = await fetch("https://api.resend.com/emails/batch", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + key,
+          "Content-Type": "application/json",
+          "Idempotency-Key": "inquiry/" + id,
+        },
+        body: JSON.stringify(emails),
+        cache: "no-store",
+        redirect: "error",
+        signal: AbortSignal.timeout(10_000),
+      });
+      const result = await response.json();
+      if (
+        !response.ok ||
+        !Array.isArray(result?.data) ||
+        result.data.length !== emails.length ||
+        !result.data.every((item: { id?: string }) => item?.id)
+      ) {
+        console.error("[inquiry] Resend batch failed", response.status);
+        return fail(502);
+      }
+      return NextResponse.json({ ok: true, receipt: true });
+    }
+
+    // Keep existing webhook-only installations working. Never retry a failed
+    // Resend request through a second channel, which could duplicate a lead.
+    if (!webhook) return fail(503);
+    const quote = buildQuote(inquiry.selections);
     const response = await fetch(webhook, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        ...inquiry,
+        receivedAt: new Date().toISOString(),
+        estimate: quote ? { low: quote.low, high: quote.high } : null,
+      }),
       cache: "no-store",
-      // A slow webhook must not hold the form open indefinitely.
       signal: AbortSignal.timeout(10_000),
     });
-    if (!response.ok) {
-      console.error("[inquiry] webhook rejected the inquiry", response.status);
-      return NextResponse.json(
-        { ok: false, message: "The inquiry could not be delivered." },
-        { status: 502 },
-      );
-    }
-  } catch (error) {
-    console.error("[inquiry] delivery failed", error);
-    return NextResponse.json(
-      { ok: false, message: "The inquiry could not be delivered." },
-      { status: 502 },
-    );
+    if (!response.ok) return fail(502);
+    return NextResponse.json({ ok: true });
+  } catch {
+    console.error("[inquiry] Delivery failed");
+    return fail(502);
   }
-
-  return NextResponse.json({ ok: true });
 }

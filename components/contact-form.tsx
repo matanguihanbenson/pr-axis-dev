@@ -11,7 +11,6 @@ import {
 } from "@/lib/packages";
 import { ESTIMATE_SERVICES } from "@/lib/estimate-helpers";
 import { PILLARS, formatMoney, serviceKey } from "@/lib/services";
-import { buildQuote } from "@/lib/quote";
 import { Icon } from "./symbol";
 import { Estimate } from "./estimate";
 import { studioServices } from "@/lib/workspace";
@@ -68,6 +67,8 @@ export function ContactForm() {
   const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [receipt, setReceipt] = useState(false);
+  const requestId = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
 
   const packageSlug = choice === NOT_SURE ? null : choice;
@@ -142,7 +143,7 @@ export function ContactForm() {
       setError("Please shorten the message before sending.");
       return;
     }
-    const quote = buildQuote(selections.length ? selections : [NOT_SURE]);
+    requestId.current ??= crypto.randomUUID();
     setError(null);
     setSending(true);
 
@@ -155,10 +156,25 @@ export function ContactForm() {
           email: email.trim(),
           message: message.trim(),
           selections: selections.length ? selections : [NOT_SURE],
-          estimate: quote ? { low: quote.low, high: quote.high } : null,
+          requestId: requestId.current,
         }),
       });
-      if (!response.ok) throw new Error("not sent");
+      if (!response.ok) {
+        const errors: Record<number, string> = {
+          422: "Check your name and enter one valid email address.",
+          429: "Please wait a few minutes before sending another inquiry.",
+          503: "The form is temporarily unavailable. Please try again later.",
+        };
+        setError(
+          errors[response.status] ??
+            "We couldn’t confirm delivery. Your message is still here. Please try again.",
+        );
+        return;
+      }
+      const result = await response.json();
+      if (!result.ok) throw new Error("Delivery failed");
+      setReceipt(result.receipt === true);
+      requestId.current = null;
       setSubmitted(true);
     } catch {
       setError(
@@ -196,7 +212,11 @@ export function ContactForm() {
           tabIndex={-1}
         >
           <h3>Thanks, your inquiry is in.</h3>
-          <p>We’ll use the email you provided to talk through your project.</p>
+          <p>
+            {receipt
+              ? "Check your inbox for a confirmation from pr-axis. Our team will follow up by email."
+              : "We’ll use the email you provided to talk through your project."}
+          </p>
         </section>
       ) : (
         <form

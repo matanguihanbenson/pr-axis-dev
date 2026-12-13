@@ -1,6 +1,7 @@
 export const navigation = [
   ["product", "Product"],
   ["services", "Services"],
+  ["faq", "FAQ"],
 ] as const;
 
 export const capabilities = [

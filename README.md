@@ -1,6 +1,6 @@
 # pr-axis dev
 
-A Next.js introduction to the software and automation studio. The homepage has four sections covering the studio, CRM, custom work and inquiries. The [original reference audit](QA.md) documents the earlier design.
+A Next.js introduction to the software and automation studio. The homepage covers the studio, CRM, custom work, frequently asked questions and inquiries. The [original reference audit](QA.md) documents the earlier design.
 
 ## Local setup
 
@@ -21,7 +21,21 @@ npx astryx doctor --built .next
 npm start
 ```
 
-Use a local receiver and synthetic data when exercising the form. Production requires `INQUIRY_WEBHOOK_URL` and returns 503 when it is missing. In development the existing route logs submissions locally if the variable is absent. The example environment file lists the configuration names.
+## Inquiry delivery
+
+Set server-only variables in the project's ignored `.env` file. Vercel needs its own environment settings before deployment. Restart the server after local changes.
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend sending key authorized for the verified pr-axisdev.com domain |
+| `INQUIRY_TO_EMAIL` | One monitored team inbox. Visitors who reply to the receipt will see this address. |
+| `PLATFORM_EMAIL_FROM` | Optional sender. Use `"pr-axis <no-reply@pr-axisdev.com>"`. The display name is always pr-axis. |
+
+A submission sends one Resend batch with a team notification and a visitor confirmation. The team can reply directly to the visitor. Both messages share a reference. Only the team receives the submitted message, name and estimated costs. An unchanged retry reuses the same delivery key. The rate limit operates per server instance.
+
+For a local delivery test, point both recipients at separate [Resend simulator addresses](https://resend.com/docs/dashboard/emails/send-test-emails) and use fictional details. A completed send means Resend accepted both messages. Delivery to a mailbox is a separate event.
+
+With no complete Resend configuration, an existing `INQUIRY_WEBHOOK_URL` can still receive inquiries without a confirmation email. With neither destination, the route returns 503 and keeps the visitor's draft.
 
 ## Where to edit
 
@@ -37,7 +51,8 @@ Use a local receiver and synthetic data when exercising the form. Production req
 | `components/story-playback.tsx` | One visibility observer and a single playback queue for the page |
 | `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | General inquiries, editable pilot message, package and service prefills, validation, estimates and submission |
 | `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Existing service keys, project bundles and estimate rules |
-| `app/api/inquiry/route.ts` | Existing validation and server-side webhook |
+| `app/api/inquiry/route.ts`, `lib/inquiry-mail.ts`, `lib/brand.ts` | Inquiry validation and delivery, email templates and shared palette |
+| `components/faq.tsx` | Homepage FAQ questions and answers |
 | `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx` | Metadata, analytics, privacy, menu and section anchors |
 | `app/landing.css` | Import order for the site, banner, stories, workspace, illustrations, form and responsive rules |
 | `app/theme.ts`, `app/pr-axis-dark.css`, `app/globals.css` | Astryx theme, generated tokens and shared route styles |

@@ -1,14 +1,8 @@
 import { defineTheme } from "@astryxdesign/core/theme";
 
-// pr-axis color system (v1, dark only). One accent, used only for small
-// markers. Every value here maps to a token the components already read, so
-// no component needs a hard-coded color.
-const ink = "#0B0B0C";
-const surface = "#141416";
-const raised = "#1A1A1D";
-const text = "#FAFAF9";
-const muted = "#A1A1AA";
-const accent = "#60a5fa";
+import { brand } from "../lib/brand";
+
+const { ink, surface, raised, text, muted, accent } = brand;
 
 export const prAxisTheme = defineTheme({
   name: "pr-axis-dark",
