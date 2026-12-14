@@ -69,3 +69,196 @@
     height: 9.6rem;
   }
 }
+
+.portfolio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.75vw, 1.65rem);
+  margin-top: clamp(2rem, 4.15vw, 4rem);
+}
+.portfolio li {
+  position: relative;
+  scroll-margin-top: 5.5rem;
+  isolation: isolate;
+  border: var(--fine) solid var(--rule);
+  border-radius: calc(var(--corner) * 1.28);
+  background: linear-gradient(162deg, var(--panel), var(--ink));
+  transition:
+    border-color 0.35s,
+    box-shadow 0.35s;
+}
+.portfolio li:is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--accent), var(--edge) 44%);
+  box-shadow: 0 0.8rem 2.5rem var(--ink);
+}
+.portfolio li section {
+  padding: 1rem clamp(1rem, 2.2vw, 2rem) clamp(1.3rem, 2.4vw, 2.25rem);
+}
+.portfolio h3 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  letter-spacing: -0.045em;
+}
+.portfolio h3 a:after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  border-radius: calc(var(--corner) * 1.28);
+}
+.portfolio h3 svg {
+  color: var(--dim);
+  transition:
+    transform 0.32s var(--ease),
+    color 0.32s;
+}
+.portfolio li:is(:hover, :focus-within) h3 svg {
+  color: var(--accent);
+  transform: translate(0.12rem, -0.12rem);
+}
+.portfolio p,
+.features p {
+  margin-top: 0.68rem;
+}
+.portfolio .service-art {
+  height: auto;
+  aspect-ratio: 1.5;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.portfolio .service-art:before {
+  background-size: 1.9rem 1.9rem;
+  mask-image: radial-gradient(ellipse, currentColor 5%, transparent 75%);
+}
+.portfolio .service-art svg {
+  width: 96%;
+  height: auto;
+  max-width: none;
+  transition: transform 0.6s var(--ease);
+}
+.service-art svg {
+  filter: drop-shadow(
+    0 0.55rem 0.48rem color-mix(in srgb, var(--ink), transparent 28%)
+  );
+}
+.port-light {
+  filter: drop-shadow(0 0 0.28rem var(--accent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio li:is(:hover, :focus-within) .service-art svg {
+    transform: translateY(-0.4rem) scale(1.045);
+  }
+  .service-art[data-story] .pen-tip {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: plot-point 2.7s var(--ease) both;
+  }
+  .service-art[data-story] .swatches,
+  .service-art[data-story] .tool-rail,
+  .service-art[data-story] .handset {
+    animation: raise-part 1s var(--ease) both;
+  }
+  .service-art[data-story] .swatches {
+    animation-delay: 0.28s;
+  }
+  .service-art[data-story] .graph-line {
+    stroke-dasharray: 1;
+    animation: draw-line 1.65s var(--ease) both;
+  }
+  .service-art[data-story] .progress-ring {
+    animation: fill-ring 1.45s 0.75s var(--ease) both;
+  }
+  .service-art[data-story] .top-layer {
+    animation: fit-layers 2.9s var(--ease) both;
+  }
+  .service-art[data-story] .middle-layer {
+    animation: fit-layers 2.9s var(--ease) both;
+    --travel: 1.3rem;
+  }
+  @keyframes plot-point {
+    0% {
+      transform: translate(-6rem, 6rem);
+    }
+    44%,
+    64% {
+      transform: translate(-3rem, -0.5rem) scale(0.85);
+    }
+    100% {
+      transform: translate(0);
+    }
+  }
+  @keyframes raise-part {
+    from {
+      opacity: 0.1;
+      transform: translateY(1.6rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes draw-line {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes fill-ring {
+    from {
+      stroke-dasharray: 0 160;
+    }
+    to {
+      stroke-dasharray: 119 160;
+    }
+  }
+  @keyframes fit-layers {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    35%,
+    60% {
+      transform: translateY(var(--travel, 2.6rem));
+    }
+  }
+}
+@media (max-width: 47.5rem) {
+  .portfolio {
+    grid-template-columns: 1fr;
+    max-width: 32rem;
+    margin-inline: auto;
+    gap: 0;
+  }
+  .portfolio li {
+    display: grid;
+    grid-template-columns: 46% 1fr;
+    align-items: center;
+    background: none;
+    border: 0;
+    border-top: var(--fine) solid var(--rule);
+    border-radius: 0;
+    padding-block: 1.25rem;
+  }
+  .portfolio li section {
+    padding: 0 0 0 0.6rem;
+  }
+  .portfolio .service-art {
+    width: 110%;
+    margin-left: -9%;
+  }
+  .portfolio h3 a {
+    font-size: clamp(1.03rem, 4.8vw, 1.35rem);
+  }
+  .portfolio h3 svg {
+    width: 0.85em;
+  }
+  .home .portfolio li p:not(.blurb) {
+    font-size: 0.89rem;
+    margin-top: 0.45rem;
+    line-height: 1.47;
+  }
+}

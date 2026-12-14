@@ -16,12 +16,17 @@ import { Estimate } from "./estimate";
 import { studioServices } from "@/lib/workspace";
 
 const NOT_SURE = "not-sure";
-const pilot = "I’d like to try the CRM pilot.";
+const prompts = new Map([
+  ["pilot", "I’d like to try the CRM pilot."],
+  ["design", "I’d like help with a design project."],
+  ["build", "I’d like to build a website or app."],
+  ["systems", "I’d like to discuss a custom internal system."],
+]);
 
 type InquirySource =
   | { kind: "package"; slug: string }
   | { kind: "services"; keys: string[] }
-  | { kind: "pilot" }
+  | { kind: "interest"; prompt: string }
   | { kind: "general" };
 
 // Keep the form in the static HTML so #contact works before hydration.
@@ -37,7 +42,8 @@ function StartFromQuery({
   const interest = params.get("interest");
 
   useEffect(() => {
-    if (interest === "pilot") return onStart({ kind: "pilot" });
+    const prompt = prompts.get(interest ?? "");
+    if (prompt) return onStart({ kind: "interest", prompt });
     if (slug && findPackage(slug)) return onStart({ kind: "package", slug });
 
     const keys = (services ?? "")
@@ -83,9 +89,13 @@ export function ContactForm() {
     setInvalid(null);
     setError(null);
     setMessage((draft) => {
-      if (source.kind !== "pilot") return draft === pilot ? "" : draft;
-      if (draft.startsWith(pilot)) return draft;
-      return draft ? pilot + "\n" + draft : pilot;
+      // Change only our suggested opening, preserving the visitor’s own words.
+      const [opening, ...body] = draft.split("\n");
+      const ownText = Array.from(prompts.values()).includes(opening)
+        ? body.join("\n")
+        : draft;
+      if (source.kind !== "interest") return ownText;
+      return ownText ? source.prompt + "\n" + ownText : source.prompt;
     });
   }, []);
 

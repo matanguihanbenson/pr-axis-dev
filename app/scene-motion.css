@@ -4,7 +4,7 @@
   .mini[data-story] {
     animation: mini-clock 4.4s linear both;
   }
-  .mini[data-story] svg * {
+  .mini:not(.service-art)[data-story] svg * {
     transform-box: fill-box;
     transform-origin: center;
   }

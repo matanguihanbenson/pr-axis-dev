@@ -357,14 +357,58 @@ export function createCrmFilm(root: HTMLElement) {
     reveal(row, result + 0.1 + i * 0.16, undefined, 11),
   );
 
+  const cues = Array.from(
+    root.parentElement!.querySelectorAll<HTMLButtonElement>(".chapter-cue"),
+  );
+  const chapters = [
+    ...(full ? [[0, 4.7]] : []),
+    [modules, ready - 0.7],
+    [ready, contacts + 1.6],
+    [booking, booking + 2.2],
+    [followUp, followUp + 2.2],
+  ];
+  // The rails share the film clock, including on pause, seek and loop.
+  cues.forEach((cue, i) => {
+    const start = chapters[i][0];
+    const stop = chapters[i + 1]?.[0] ?? end;
+    track(
+      cue.querySelector("rect")!,
+      [start, { transform: "scaleX(0)", easing: "linear" }],
+      [stop, { transform: "scaleX(1)" }],
+    );
+  });
+  function sync() {
+    const time = (Number(animations[0].currentTime) / 1000) % end;
+    cues.forEach((cue, i) => {
+      const selected =
+        time >= chapters[i][0] && time < (chapters[i + 1]?.[0] ?? end);
+      if (cue.hasAttribute("aria-current") !== selected) {
+        if (selected) cue.setAttribute("aria-current", "step");
+        else cue.removeAttribute("aria-current");
+      }
+    });
+  }
+  let timer: number | undefined;
   return {
+    seek(index: number, still: boolean) {
+      const [start, snapshot] = chapters[index];
+      animations.forEach((a) => {
+        a.currentTime = (still ? snapshot : start + 0.42) * 1000;
+      });
+      sync();
+    },
     play() {
+      sync();
+      timer ??= window.setInterval(sync, 200);
       animations.forEach((a) => a.play());
     },
     pause() {
+      window.clearInterval(timer);
+      timer = undefined;
       animations.forEach((a) => a.pause());
     },
     cancel() {
+      window.clearInterval(timer);
       animations.forEach((a) => a.cancel());
     },
   };

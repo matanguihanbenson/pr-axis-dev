@@ -16,6 +16,43 @@ export function StoryPlayback() {
     const visible = new Set<HTMLElement>();
     const finished = new Set<HTMLElement>();
     let current: HTMLElement | undefined;
+    const controls = document.querySelector<HTMLElement>(".playback");
+    const transport = controls?.querySelector<HTMLButtonElement>(".transport");
+    const cues = Array.from(
+      document.querySelectorAll<HTMLButtonElement>(".chapter-cue"),
+    );
+    let paused = false;
+
+    function renderControls() {
+      if (!transport || !controls) return;
+      controls.hidden = false;
+      transport.hidden = reduce.matches;
+      transport.setAttribute(
+        "aria-label",
+        paused ? "Play walkthrough" : "Pause walkthrough",
+      );
+      transport.toggleAttribute("data-paused", paused);
+    }
+    function selectChapter(event: Event) {
+      if (!film) return;
+      tour ??= createCrmFilm(film);
+      tour.seek(
+        cues.indexOf(event.currentTarget as HTMLButtonElement),
+        paused || reduce.matches,
+      );
+    }
+    function toggle() {
+      paused = !paused;
+      renderControls();
+      if (paused) tour?.pause();
+      else if (current === film) tour?.play();
+    }
+    function motionChanged() {
+      reset();
+      cues.forEach((cue) => cue.removeAttribute("aria-current"));
+      renderControls();
+      update();
+    }
 
     function reset() {
       tour?.cancel();
@@ -31,7 +68,7 @@ export function StoryPlayback() {
     }
 
     function update() {
-      if (reduce.matches) return reset();
+      if (reduce.matches) return;
       const enabled = !document.hidden;
       const showFilm = film && visible.has(film);
       const hero = banner !== null && visible.has(banner) && !showFilm;
@@ -57,7 +94,7 @@ export function StoryPlayback() {
       current.setAttribute("data-playing", "");
       if (current === film) {
         tour ??= createCrmFilm(film);
-        tour.play();
+        if (!paused) tour.play();
       }
     }
 
@@ -98,12 +135,17 @@ export function StoryPlayback() {
     scenes.forEach((scene) => observer.observe(scene));
     document.addEventListener("animationend", miniEnd);
     document.addEventListener("visibilitychange", update);
-    reduce.addEventListener("change", update);
+    renderControls();
+    transport?.addEventListener("click", toggle);
+    cues.forEach((cue) => cue.addEventListener("click", selectChapter));
+    reduce.addEventListener("change", motionChanged);
     return () => {
       observer.disconnect();
       document.removeEventListener("animationend", miniEnd);
       document.removeEventListener("visibilitychange", update);
-      reduce.removeEventListener("change", update);
+      transport?.removeEventListener("click", toggle);
+      cues.forEach((cue) => cue.removeEventListener("click", selectChapter));
+      reduce.removeEventListener("change", motionChanged);
       reset();
     };
   }, []);

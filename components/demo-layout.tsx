@@ -1,3 +1,4 @@
+import { AxisLabel } from "./axis-label";
 import Link from "next/link";
 
 import { SiteFooter } from "./site-footer";
@@ -15,13 +16,13 @@ export function DemoLayout({ children }: { children: React.ReactNode }) {
 
 export function DemoHead({ name, who }: { name: string; who: string }) {
   return (
-    <div className="demo-page__head">
+    <header className="demo-page__head">
       <Link className="demo-page__back" href="/#services">
         Studio services
       </Link>
-      <span className="eyebrow">Package demo</span>
+      <AxisLabel>Package demo</AxisLabel>
       <h1 className="h1">{name}</h1>
       <p className="p p--large">{who}</p>
-    </div>
+    </header>
   );
 }
