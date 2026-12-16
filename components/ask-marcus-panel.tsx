@@ -214,7 +214,7 @@ export function AskMarcusPanel({ onClose }: { onClose: () => void }) {
           <p className="ask-marcus__name" id="ask-marcus-title">
             Marcus
           </p>
-          <p className="ask-marcus__role">pr-axis dev&apos;s AI assistant</p>
+          <p className="ask-marcus__role">pr-axis&apos;s AI assistant</p>
         </div>
         <button type="button" className="ask-marcus__close" onClick={onClose}>
           Close chat
@@ -285,7 +285,7 @@ export function AskMarcusPanel({ onClose }: { onClose: () => void }) {
       </form>
 
       <p className="ask-marcus__foot">
-        Answers come from pr-axis dev&apos;s notes. Nothing you type here is
+        Answers come from pr-axis&apos;s notes. Nothing you type here is
         saved.
       </p>
     </section>

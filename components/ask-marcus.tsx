@@ -28,7 +28,7 @@ export function AskMarcus() {
   }, []);
 
   const path = usePathname();
-  if (path === "/" || path === "/product") return null;
+  if (path !== "/privacy") return null;
   return (
     <div className="ask-marcus">
       <button

@@ -5,7 +5,7 @@ import {
   hasProvider,
   systemPrompt,
 } from "@/lib/ask-marcus/ai";
-import { loadKb, searchKb } from "@/lib/ask-marcus/kb";
+import { isCurrentEntry, loadKb, searchKb } from "@/lib/ask-marcus/kb";
 import {
   directKbAnswer,
   detect,
@@ -102,7 +102,14 @@ export async function POST(request: Request) {
   }
 
   try {
-    const { entries } = await loadKb();
+    if (/\b(packages?|bundles?|plans?|full automate|social media kit|rebrand & rebuild)\b/i.test(message)) {
+      return respond({
+        reply: "We scope each project individually. Tell us what you need built and we’ll follow up with an estimate.",
+        source: "kb",
+        handoff: handoffFor([]),
+      });
+    }
+    const entries = (await loadKb()).entries.filter(isCurrentEntry);
     const detection = detect(message);
     const capability = hasCapabilityIntent(message);
 

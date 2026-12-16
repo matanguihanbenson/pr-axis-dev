@@ -78,7 +78,7 @@ a svg {
 }
 .studio-logo {
   display: block;
-  width: 9.25rem;
+  width: 7.65rem;
   max-width: 100%;
   height: auto;
 }
@@ -325,7 +325,7 @@ a svg {
     padding-right: calc(var(--gutter) - 0.55rem);
   }
   .studio-logo {
-    width: clamp(6.25rem, 31vw, 8.25rem);
+    width: clamp(5.55rem, 26vw, 6.95rem);
   }
   .site-header .nav-cta {
     padding-inline: 0.78rem;

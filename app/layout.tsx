@@ -15,36 +15,8 @@ const inter = localFont({
   variable: "--font-inter",
 });
 
-const title = "pr-axis dev | Software and Automation Studio";
-const description =
-  "pr-axis dev builds software for service businesses. Explore our industry-specific CRM, custom websites, apps and internal tools.";
-
-const shareImage = {
-  url: "https://pr-axisdev.com/axis-studio.png",
-  width: 1200,
-  height: 630,
-  alt: "pr-axis dev. You bring the idea, we build it.",
-};
 export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "https://pr-axisdev.com/",
-  },
-  openGraph: {
-    type: "website",
-    images: [shareImage],
-    siteName: "pr-axis dev",
-    title,
-    description,
-    url: "https://pr-axisdev.com/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [shareImage],
-    title,
-    description,
-  },
+  applicationName: "pr-axis",
   icons: {
     icon: {
       url: "/favicon.ico",
@@ -57,15 +29,6 @@ export const metadata: Metadata = {
       sizes: "180x180",
     },
   },
-};
-
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "pr-axis dev",
-  logo: "https://pr-axisdev.com/apple-touch-icon.png",
-  url: "https://pr-axisdev.com/",
-  description,
 };
 
 export default function RootLayout({
@@ -87,12 +50,6 @@ export default function RootLayout({
               y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
             })(window, document, "clarity", "script", "zjlfzlzktp");`}
         </Script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
       </body>
     </html>
   );

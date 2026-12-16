@@ -49,7 +49,8 @@ export async function loadKb(): Promise<{
 }> {
   const fresh =
     cache &&
-    Date.now() - cache.at < (cache.from === "api" ? API_TTL_MS : FALLBACK_TTL_MS);
+    Date.now() - cache.at <
+      (cache.from === "api" ? API_TTL_MS : FALLBACK_TTL_MS);
   if (cache && fresh) return { entries: cache.entries, from: cache.from };
 
   try {
@@ -70,6 +71,16 @@ export async function loadKb(): Promise<{
     cache = { entries: SNAPSHOT, from: "snapshot", at: Date.now() };
     return { entries: SNAPSHOT, from: "snapshot" };
   }
+}
+
+// Retired material can still arrive from either the shared KB or an older snapshot.
+export function isCurrentEntry(entry: KbEntry) {
+  return (
+    entry.topic !== "packages" &&
+    !/\b(packages?|bundles?|launch prices?|full automate|social media kit|rebrand & rebuild)\b/i.test(
+      [entry.title, entry.answer, entry.source].join(" "),
+    )
+  );
 }
 
 export function normalize(text: string) {

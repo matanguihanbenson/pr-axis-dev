@@ -12,7 +12,16 @@ export function SiteFooter() {
         </Link>
         <nav aria-label="Footer">
           {navigation.map(([id, label]) => (
-            <a key={id} href={"/#" + id}>
+            <a
+              key={id}
+              href={
+                id === "product"
+                  ? "/product"
+                  : id === "services"
+                    ? "/services"
+                    : "/#faq"
+              }
+            >
               {label}
             </a>
           ))}
@@ -21,8 +30,8 @@ export function SiteFooter() {
           Back to top <Icon name="up" size={15} />
         </Link>
         <p>
-          © 2026 pr-axis dev. We use Microsoft Clarity to see how this site is
-          used. <a href="/privacy">Privacy</a>
+          © 2026 pr-axis. We use Microsoft Clarity to see how this site is used.{" "}
+          <a href="/privacy">Privacy</a>
         </p>
       </section>
     </footer>

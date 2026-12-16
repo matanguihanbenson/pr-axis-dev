@@ -122,17 +122,17 @@
 .features p {
   margin-top: 0.68rem;
 }
-.portfolio .service-art {
+.service-art.mini {
   height: auto;
   aspect-ratio: 1.5;
   border-radius: inherit;
   pointer-events: none;
 }
-.portfolio .service-art:before {
+.service-art.mini:before {
   background-size: 1.9rem 1.9rem;
   mask-image: radial-gradient(ellipse, currentColor 5%, transparent 75%);
 }
-.portfolio .service-art svg {
+.service-art.mini svg {
   width: 96%;
   height: auto;
   max-width: none;
@@ -260,5 +260,236 @@
     font-size: 0.89rem;
     margin-top: 0.45rem;
     line-height: 1.47;
+  }
+}
+
+/* The small axis in each heading feeds a trace into the custom work. */
+.light-path {
+  width: 100%;
+  height: clamp(3.25rem, 5vw, 5rem);
+  margin-top: 1.2rem;
+  pointer-events: none;
+}
+.light-path + .portfolio {
+  margin-top: 0.18rem;
+}
+.light-path .trace {
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.service-guide {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.45rem;
+}
+#services,
+.service-detail,
+.guide-end,
+#features {
+  isolation: isolate;
+}
+#services:after,
+#features:after,
+.service-page #top:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    radial-gradient(circle, var(--edge) 0.045rem, transparent 0.075rem) center /
+      1.55rem 1.55rem,
+    radial-gradient(
+      ellipse at 50% 48%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 65%
+    );
+  opacity: 0.68;
+  mask-image: radial-gradient(ellipse, currentColor 20%, transparent 72%);
+}
+.walkthrough:after {
+  box-shadow: 0 0 1rem var(--color-accent-muted);
+}
+.portfolio li:before,
+.walkthrough .crm-film:after,
+.service-detail .service-art:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 19rem 15rem at var(--light-x, 50%) var(--light-y, 50%),
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 100%
+  );
+  transition: opacity 0.45s var(--ease);
+}
+.portfolio li:focus-within:before {
+  opacity: 0.8;
+}
+.portfolio .service-art,
+.service-detail .service-art {
+  transition: transform 0.5s var(--ease);
+}
+.chapter-title .kicker svg {
+  overflow: visible;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portfolio li:hover:before,
+  .walkthrough:hover .crm-film:after,
+  .service-detail .service-art:hover:after {
+    opacity: 1;
+  }
+  .portfolio li:hover .service-art,
+  .service-detail .service-art:hover {
+    transform: perspective(34rem) rotateY(var(--incline, 0deg))
+      rotateX(var(--rise, 0deg));
+  }
+  .walkthrough:hover {
+    border-color: color-mix(in srgb, var(--edge), var(--accent) 20%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough {
+    transition: border-color 0.5s var(--ease);
+  }
+  .light-path[data-lit] .trace {
+    animation: light-trace 2.5s var(--ease) both;
+  }
+  .signal[data-lit] circle:last-of-type,
+  .chapter-title .kicker[data-lit] .axis-pivot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: light-receive 1.55s var(--ease) both;
+  }
+  .signal[data-lit] > path[stroke-width] {
+    animation: strand-in 1.4s var(--ease) both;
+  }
+  @keyframes light-trace {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 0.05;
+    }
+    12%,
+    76% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -1;
+    }
+  }
+  @keyframes light-receive {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    34% {
+      transform: scale(1.75);
+      filter: drop-shadow(0 0 0.6rem var(--accent));
+    }
+  }
+  @keyframes strand-in {
+    from {
+      stroke-dasharray: 0 1200;
+    }
+    to {
+      stroke-dasharray: 1200 0;
+    }
+  }
+}
+.service-page {
+  color: var(--paper);
+  background: var(--ink);
+}
+.service-page #top {
+  isolation: isolate;
+  padding-block: clamp(2.1rem, 5.4vw, 4.8rem) 1.6rem;
+}
+.service-page #top .blurb {
+  margin-inline: auto;
+  max-width: 32rem;
+  text-wrap: balance;
+}
+.guide-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.65rem;
+  margin-top: 1.2rem;
+}
+.service-page #top .guide-nav {
+  justify-content: center;
+}
+.service-page .service-detail {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  padding-block: clamp(2rem, 4vw, 3.35rem);
+}
+.service-detail .service-art {
+  justify-self: center;
+  max-width: 32rem;
+  width: 100%;
+}
+.service-detail h2 {
+  font-size: clamp(2rem, 3.55vw, 3.7rem);
+}
+.service-page article p + p,
+.guide-end p + p {
+  margin-top: 1rem;
+}
+.service-page article .text-link {
+  margin-top: 0.65rem;
+}
+.service-page .guide-end {
+  padding-block: clamp(2rem, 5vw, 5.6rem);
+}
+@media (min-width: 58rem) {
+  .service-page #build .service-art {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 57.999rem) {
+  .service-page .service-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  .service-detail .service-art {
+    max-width: 21rem;
+  }
+  .service-page article,
+  .service-page .guide-end {
+    text-align: center;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .guide-nav {
+    justify-content: center;
+  }
+}
+@media (max-width: 47.5rem) {
+  .light-path {
+    display: none;
+  }
+  .light-path + .portfolio {
+    margin-top: 1.65rem;
+  }
+  .service-guide {
+    margin-top: 0.3rem;
+  }
+  .service-page .chapter {
+    padding-inline: 0.25rem;
+  }
+  .service-page .guide-nav {
+    gap: 0.2rem 1rem;
+  }
+  .service-page .guide-nav .text-link {
+    font-size: 0.87rem;
+  }
+  .service-page .chapter + .chapter:before {
+    inset-inline: 0;
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AxisLabel } from "./axis-label";
+import { LightPath } from "./light-path";
 import { CrmFilm } from "./product";
 import { PilotLink } from "./inquiry-link";
 import { ServiceArt } from "./service-art";
@@ -101,6 +102,7 @@ export function Studio() {
           Need something built for you<em>?</em>
         </h2>
       </header>
+      <LightPath />
       <ul className="portfolio" aria-label="Custom work">
         {services.map(([id, title, summary]) => (
           <li key={id} id={id}>
@@ -120,6 +122,11 @@ export function Studio() {
           </li>
         ))}
       </ul>
+      <footer className="service-guide">
+        <Link className="text-link" href="/services">
+          Explore our services <Icon name="right" size={17} />
+        </Link>
+      </footer>
     </section>
   );
 }

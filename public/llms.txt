@@ -1,20 +1,11 @@
-# pr-axis dev
+# pr-axis
 
-> pr-axis dev builds software for service businesses, including a CRM tailored to each industry, websites, apps and internal tools.
+> pr-axis is a software and automation studio building custom websites, mobile and web apps, brand identities and internal tools for service businesses.
 
-## Pages
+## Explore
 
-- [Home](https://pr-axisdev.com/) introduces the CRM, design and development services and the inquiry form.
-- [CRM for service businesses](https://pr-axisdev.com/product) shows sample workspaces, setup and features. Interested businesses can ask about the pilot.
-- [Privacy](https://pr-axisdev.com/privacy): What the inquiry form collects and who processes it.
-- [Launch Package](https://pr-axisdev.com/launch): Demo and contents of the Launch Package.
-- [Branding Package](https://pr-axisdev.com/branding): Demo and contents of the Branding Package.
-- [Social Media Kit Package](https://pr-axisdev.com/social-media): Demo and contents of the Social Media Kit Package.
-- [CRM Package](https://pr-axisdev.com/crm): Demo and contents of the CRM Package.
-- [Rebrand & Rebuild Package](https://pr-axisdev.com/rebrand-rebuild): Demo and contents of the Rebrand & Rebuild Package.
-- [Full Automate Package](https://pr-axisdev.com/full-automate): Demo and contents of the Full Automate Package.
-
-## Notes
-
-- No client projects have shipped yet, so the site makes no case-study or results claims.
-- Pricing shown is "from" pricing for starter work; larger scopes are quoted per project.
+- [Homepage](https://www.pr-axisdev.com/) — Studio overview and common questions.
+- [CRM for service businesses](https://www.pr-axisdev.com/product) — An invitation-based pilot for managing customer inquiries, appointments, reminders and follow-ups. Businesses choose modules for their industry.
+- [Design, development and automation](https://www.pr-axisdev.com/services) — Examples of custom work, how to choose the right approach and what to include in a project brief.
+- [Contact](https://www.pr-axisdev.com/#contact) — Request an estimate or ask about the CRM pilot. Project pricing depends on scope.
+- [Privacy](https://www.pr-axisdev.com/privacy) — How the inquiry form and analytics use visitor information.

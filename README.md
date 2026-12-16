@@ -1,4 +1,4 @@
-# pr-axis dev
+# pr-axis
 
 A Next.js introduction to the software and automation studio. The homepage covers the studio, CRM, custom work, frequently asked questions and inquiries. The [original reference audit](QA.md) documents the earlier design.
 
@@ -43,14 +43,17 @@ With no complete Resend configuration, an existing `INQUIRY_WEBHOOK_URL` can sti
 | --- | --- |
 | `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Introduction, product preview with inline pilot invitation, three services and contact |
 | `app/product/page.tsx` | CRM pilot details, dental walkthrough, ten feature examples and setup |
+| `app/services/page.tsx` | Custom design, software and automation guide |
+| `lib/site.ts`, `components/structured-data.tsx`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt` | Search metadata, public site name and crawlable links |
+| `components/light-path.tsx`, `components/surface-light.tsx` | Pointer lighting and reduced-motion aware accents |
 | `lib/workspace.ts` | Shared navigation, ten CRM capabilities, eight individual services used by legacy estimates |
 | `components/axis-engine.tsx`, `components/assembly.tsx` | Projected SVG plates and the phone, calendar and contact record built in HTML |
 | `components/product.tsx`, `components/crm-film-motion.ts` | SVG business examples and the onboarding and module tour timelines |
 | `components/axis-label.tsx` | Three-layer Axis artwork shared by section labels and the CRM replay |
 | `components/service-scene.tsx` | Individual feature and service illustrations |
 | `components/story-playback.tsx` | One visibility observer and a single playback queue for the page |
-| `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | General inquiries, editable pilot message, package and service prefills, validation, estimates and submission |
-| `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Existing service keys, project bundles and estimate rules |
+| `components/inquiry-link.tsx`, `components/contact-form.tsx`, `components/estimate.tsx` | General inquiries, editable pilot message, service prefills, validation, estimates and submission |
+| `lib/services.ts`, `lib/packages.ts`, `lib/quote.ts` | Individual service keys, empty bundle catalogue and estimate rules |
 | `app/api/inquiry/route.ts`, `lib/inquiry-mail.ts`, `lib/brand.ts` | Inquiry validation and delivery, email templates and shared palette |
 | `components/faq.tsx` | Homepage FAQ questions and answers |
 | `app/layout.tsx`, `components/site-header.tsx`, `components/site-footer.tsx` | Metadata, analytics, privacy, menu and section anchors |
@@ -75,13 +78,15 @@ The homepage CRM demo follows a cleaning business in Austin, Texas through profi
 
 “See the CRM” scrolls to the CRM preview. “Talk to us” takes visitors to the name, email and message fields. Both pilot links use /?interest=pilot#contact to prepare an editable message. The CRM pilot carries no estimate. Asking about it does not create an account.
 
-Original links such as `/?package=crm#contact` and `/?services=design:brand,build:websites#contact` still load the corresponding project choices. The existing CRM package is a separately scoped project. Keep its pricing separate from product access. The service picker and estimate controls appear only for valid package or service links.
+The CRM pilot is available at `/product`. The old `/crm` address permanently redirects there. The retired package pages at `/launch`, `/branding`, `/social-media`, `/rebrand-rebuild` and `/full-automate` return HTTP 404. Keep them crawlable so search engines can see that response. The canonical site is https://www.pr-axisdev.com/.
+
+Old package query strings no longer select an offer. Individual service links such as `/?services=design:brand,build:websites#contact` still prefill those choices. The Design, Development and Internal systems links on the public site open an editable draft.
 
 ## Existing integrations
 
 Vercel Analytics, Speed Insights and Microsoft Clarity remain in the layout. The form retains Clarity masking and the footer links to privacy. Development and QA should keep production secrets outside the source tree.
 
-The homepage and CRM detail page omit the Ask Marcus launcher because its knowledge base covers the former offer structure. Other routes retain it. The existing package demos have their own controls and animation code. The sections below document the retained assistant.
+The Ask Marcus launcher appears on the privacy page. Both the external knowledge base and the fallback snapshot can contain retired pricing bundles. The route filters these entries before retrieval and refers package requests to the inquiry form.
 
 ### Where things live
 

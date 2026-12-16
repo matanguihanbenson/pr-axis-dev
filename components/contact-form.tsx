@@ -2,15 +2,8 @@
 
 import { Suspense, useCallback, useEffect, useState, useRef } from "react";
 import { useSearchParams } from "next/navigation";
-import {
-  PACKAGES,
-  addOnKey,
-  findPackage,
-  formatAddOnPrice,
-  packageKey,
-} from "@/lib/packages";
 import { ESTIMATE_SERVICES } from "@/lib/estimate-helpers";
-import { PILLARS, formatMoney, serviceKey } from "@/lib/services";
+import { PILLARS, serviceKey } from "@/lib/services";
 import { Icon } from "./symbol";
 import { Estimate } from "./estimate";
 import { studioServices } from "@/lib/workspace";
@@ -24,7 +17,6 @@ const prompts = new Map([
 ]);
 
 type InquirySource =
-  | { kind: "package"; slug: string }
   | { kind: "services"; keys: string[] }
   | { kind: "interest"; prompt: string }
   | { kind: "general" };
@@ -37,14 +29,12 @@ function StartFromQuery({
   onStart: (source: InquirySource) => void;
 }) {
   const params = useSearchParams();
-  const slug = params.get("package");
   const services = params.get("services");
   const interest = params.get("interest");
 
   useEffect(() => {
     const prompt = prompts.get(interest ?? "");
     if (prompt) return onStart({ kind: "interest", prompt });
-    if (slug && findPackage(slug)) return onStart({ kind: "package", slug });
 
     const keys = (services ?? "")
       .split(",")
@@ -57,7 +47,7 @@ function StartFromQuery({
         ? { kind: "services", keys: [...new Set(keys)] }
         : { kind: "general" },
     );
-  }, [slug, services, interest, onStart]);
+  }, [services, interest, onStart]);
 
   return null;
 }
@@ -67,8 +57,6 @@ export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [services, setServices] = useState<string[]>([]);
-  const [choice, setChoice] = useState<string>(NOT_SURE);
-  const [addOns, setAddOns] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [invalid, setInvalid] = useState<"name" | "email" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -77,14 +65,9 @@ export function ContactForm() {
   const requestId = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
 
-  const packageSlug = choice === NOT_SURE ? null : choice;
-  const selectedPackage = packageSlug ? findPackage(packageSlug) : undefined;
-
   const startInquiry = useCallback((source: InquirySource) => {
-    setShowOptions(source.kind === "package" || source.kind === "services");
-    setChoice(source.kind === "package" ? source.slug : NOT_SURE);
+    setShowOptions(source.kind === "services");
     setServices(source.kind === "services" ? source.keys : []);
-    setAddOns([]);
     setSubmitted(false);
     setInvalid(null);
     setError(null);
@@ -99,12 +82,6 @@ export function ContactForm() {
     });
   }, []);
 
-  const choosePackage = (value: string) => {
-    setChoice(value);
-    // Add-ons belong to a package, so a different package starts clean.
-    setAddOns([]);
-  };
-
   const toggleService = (key: string, checked: boolean) => {
     setServices((current) =>
       checked
@@ -113,19 +90,7 @@ export function ContactForm() {
     );
   };
 
-  const toggleAddOn = (key: string, checked: boolean) => {
-    setAddOns((current) =>
-      checked
-        ? [...current.filter((item) => item !== key), key]
-        : current.filter((item) => item !== key),
-    );
-  };
-
-  const selections = [
-    ...services,
-    ...(packageSlug ? [packageKey(packageSlug)] : []),
-    ...addOns,
-  ];
+  const selections = services;
 
   const submit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -326,44 +291,6 @@ export function ContactForm() {
           )}
           {serviceNames.length > 0 && (
             <p className="picked">{serviceNames.join(", ")}</p>
-          )}
-          {selectedPackage && (
-            <label>
-              Package <small>(optional)</small>
-              <select
-                name="package-choice"
-                value={choice}
-                onChange={(e) => choosePackage(e.target.value)}
-              >
-                <option value={NOT_SURE}>Not sure yet</option>
-                {PACKAGES.map((bundle) => (
-                  <option key={bundle.slug} value={bundle.slug}>
-                    {bundle.name} · {formatMoney(bundle.price)}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-          {selectedPackage && (
-            <fieldset>
-              <legend>Optional add-ons</legend>
-              {selectedPackage.addOns.map((addOn) => {
-                const key = addOnKey(selectedPackage.slug, addOn.id);
-                return (
-                  <label key={key}>
-                    <input
-                      type="checkbox"
-                      name={
-                        "need-addon-" + selectedPackage.slug + "-" + addOn.id
-                      }
-                      checked={addOns.includes(key)}
-                      onChange={(e) => toggleAddOn(key, e.target.checked)}
-                    />
-                    {addOn.label}, {formatAddOnPrice(addOn)}
-                  </label>
-                );
-              })}
-            </fieldset>
           )}
           {!!selections.length && <Estimate selected={selections} />}
           <label>

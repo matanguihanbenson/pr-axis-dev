@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { ESTIMATE_SERVICES } from "@/lib/estimate-helpers";
-import { findAddOn, findPackage } from "@/lib/packages";
 import { buildQuote } from "@/lib/quote";
 import { inquiryEmails, type Inquiry } from "@/lib/inquiry-mail";
 
@@ -20,8 +19,6 @@ function isMailbox(address: string) {
 
 function isKnownSelection(key: string) {
   if (key === "not-sure") return true;
-  if (key.startsWith("package:")) return Boolean(findPackage(key.slice(8)));
-  if (key.startsWith("addon:")) return Boolean(findAddOn(key));
   return ESTIMATE_SERVICES.some((service) => service.key === key);
 }
 

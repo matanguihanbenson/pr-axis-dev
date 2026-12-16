@@ -7,7 +7,7 @@ export function StudioLogo() {
       src="/pr-axis.svg"
       width={528}
       height={120}
-      alt="pr-axis dev"
+      alt="pr-axis"
       loading="eager"
       unoptimized
     />

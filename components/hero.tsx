@@ -15,7 +15,7 @@ export function Hero() {
             <br /> we build it<b>.</b>
           </h1>
           <p className="lead">
-            We build websites, apps and a CRM that helps service businesses turn
+            pr-axis builds websites, apps and a CRM that helps service businesses turn
             inquiries into bookings.
           </p>
           <nav className="actions" aria-label="Get started">

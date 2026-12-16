@@ -1,3 +1,6 @@
+import { organization, pageMetadata, studioSummary, website } from "@/lib/site";
+import { StructuredData } from "@/components/structured-data";
+import { SurfaceLight } from "@/components/surface-light";
 import { AxisLabel } from "@/components/axis-label";
 import { ContactForm } from "@/components/contact-form";
 import { Faq } from "@/components/faq";
@@ -9,12 +12,19 @@ import { SiteHeader } from "@/components/site-header";
 import { Product, Studio } from "@/components/studio";
 import { StoryPlayback } from "@/components/story-playback";
 
+export const metadata = pageMetadata(
+  "/",
+  "pr-axis | Software and Automation Studio",
+  studioSummary,
+);
+
 export default function Home() {
   return (
     <>
       <a href="#main" className="action primary skip">
         Skip to content
       </a>
+      <StructuredData items={[website, organization]} />
       <SiteHeader />
       <main className="home" id="main">
         <Hero />
@@ -53,6 +63,7 @@ export default function Home() {
       </main>
       <SiteFooter />
       <StoryPlayback />
+      <SurfaceLight />
     </>
   );
 }

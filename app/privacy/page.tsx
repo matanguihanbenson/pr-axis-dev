@@ -1,17 +1,14 @@
 import { AxisLabel } from "@/components/axis-label";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Privacy | pr-axis dev",
-  description:
-    "What the pr-axis dev inquiry form collects, what Microsoft Clarity records, and what we never do with your data.",
-  alternates: {
-    canonical: "https://pr-axisdev.com/privacy",
-  },
-};
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy | pr-axis",
+  "How pr-axis handles project inquiries and how this website uses Microsoft Clarity.",
+);
 
 export default function PrivacyPage() {
   return (
@@ -20,7 +17,7 @@ export default function PrivacyPage() {
       <main id="top" className="home page-shell">
         <article className="legal-copy chapter split">
           <header className="chapter-title">
-            <AxisLabel>pr-axis dev</AxisLabel>
+            <AxisLabel>pr-axis</AxisLabel>
             <h1 className="h1">
               Privacy<em>.</em>
             </h1>

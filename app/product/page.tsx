@@ -1,5 +1,6 @@
+import { SurfaceLight } from "@/components/surface-light";
 import { AxisLabel } from "@/components/axis-label";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { PilotLink } from "@/components/inquiry-link";
 import { Icon } from "@/components/symbol";
 import { Features } from "@/components/features";
@@ -9,26 +10,11 @@ import { StoryPlayback } from "@/components/story-playback";
 import { Walkthrough } from "@/components/studio";
 import { Signal } from "@/components/signal";
 
-const title = "CRM for service businesses | pr-axis dev";
-const description =
-  "See how the CRM helps service businesses manage inquiries, bookings and follow-ups. Explore the features and ask about the pilot.";
-const url = "https://pr-axisdev.com/product";
-const images = ["https://pr-axisdev.com/axis-studio.png"];
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: url },
-  openGraph: {
-    type: "website",
-    siteName: "pr-axis dev",
-    title,
-    description,
-    url,
-    images,
-  },
-  twitter: { card: "summary_large_image", title, description, images },
-};
+export const metadata = pageMetadata(
+  "/product",
+  "CRM for service businesses | pr-axis",
+  "See how the pr-axis CRM helps service businesses manage inquiries, bookings and follow-ups. Explore industry-specific tools and ask about the pilot.",
+);
 
 export default function ProductPage() {
   return (
@@ -107,6 +93,7 @@ export default function ProductPage() {
       </main>
       <SiteFooter />
       <StoryPlayback />
+      <SurfaceLight />
     </>
   );
 }
