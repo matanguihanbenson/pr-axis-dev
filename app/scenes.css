@@ -312,7 +312,7 @@
 }
 .portfolio li:before,
 .walkthrough .crm-film:after,
-.service-detail .service-art:after {
+:is(.offering, .service-detail) .service-art:after {
   content: "";
   pointer-events: none;
   position: absolute;
@@ -340,11 +340,11 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .portfolio li:hover:before,
   .walkthrough:hover .crm-film:after,
-  .service-detail .service-art:hover:after {
+  :is(.offering, .service-detail) .service-art:hover:after {
     opacity: 1;
   }
   .portfolio li:hover .service-art,
-  .service-detail .service-art:hover {
+  :is(.offering, .service-detail) .service-art:hover {
     transform: perspective(34rem) rotateY(var(--incline, 0deg))
       rotateX(var(--rise, 0deg));
   }
@@ -491,5 +491,153 @@
   }
   .service-page .chapter + .chapter:before {
     inset-inline: 0;
+  }
+}
+
+/* The service directory and the project guide share the same link rows. */
+.offering-index {
+  display: grid;
+  margin-block: var(--pad);
+}
+.offering-index :is(a, a:visited) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.45rem;
+  padding-block: 0.65rem;
+  border-bottom: var(--fine) solid var(--rule);
+  color: var(--paper);
+  font-weight: 500;
+  text-align: start;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+.offering-index a:first-child {
+  border-top: var(--fine) solid var(--rule);
+}
+.offering-index a svg {
+  color: var(--accent);
+  transition: transform 0.35s var(--ease);
+}
+.offering-index a:is(:hover, :focus-visible),
+.back-link:hover .kicker {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.offering-index.contents {
+  max-width: 39rem;
+  margin: var(--space) auto 0;
+}
+.offering-index.connections {
+  margin-block: 0;
+  padding-block: var(--pad) var(--space);
+}
+.offering-index.connections a:first-child {
+  border-top: none;
+}
+.offering-index.connections a {
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  letter-spacing: -0.04em;
+  padding-block: var(--pad);
+}
+.service-page #top:is(.offering, .studio-contact) {
+  padding-block: var(--space);
+}
+.service-page .offering .h1,
+.service-page .studio-contact .h1 {
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+.service-page #top.offering,
+.service-page #top.studio-contact {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.service-page .back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.offering .service-art,
+.service-detail .service-art {
+  pointer-events: auto;
+  transition: transform 0.5s var(--ease);
+}
+.offering .service-art {
+  max-width: 34rem;
+  margin-inline: auto;
+  width: 100%;
+  border-radius: var(--corner);
+}
+.service-page .guide-end h2 {
+  font-size: clamp(2.1rem, 3.65vw, 3.7rem);
+}
+.service-page .resource .blurb {
+  max-width: none;
+}
+.service-page .studio-contact + .guide-end article h3 + p {
+  margin-top: 0.55rem;
+}
+.service-page .studio-contact + .guide-end article p + h3 {
+  margin-top: var(--pad);
+}
+@media (min-width: 58rem) {
+  .service-page #top:is(.offering, .studio-contact) .blurb {
+    margin-inline: 0;
+    text-wrap: pretty;
+  }
+  .service-page #top.offering .guide-nav {
+    justify-content: flex-start;
+  }
+  .service-page #top:is(.offering, .studio-contact):after {
+    mask-image: radial-gradient(
+      ellipse at 72% 45%,
+      currentColor,
+      transparent 64%
+    );
+  }
+}
+@media (max-width: 57.999rem) {
+  .service-page #top:is(.offering, .studio-contact) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-page .studio-contact .inquiry {
+    width: 100%;
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .service-page .studio-contact .signal {
+    display: none;
+  }
+  .service-page .offering .service-art {
+    max-width: 23rem;
+  }
+  .service-page .guide-end .questions {
+    text-align: start;
+  }
+}
+@media (max-width: 47.5rem) {
+  .end nav {
+    gap: 0 1rem;
+  }
+  .service-page .h1 {
+    font-size: clamp(1.9rem, 9vw, 3rem);
+  }
+  .service-page .guide-end h2 {
+    font-size: clamp(1.75rem, 7.9vw, 2.5rem);
+  }
+  .service-page .questions button[aria-expanded] {
+    gap: 0.55rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .offering-index:not(.contents) a:is(:hover, :focus-visible) svg {
+    transform: translateX(0.3rem);
+  }
+  .offering-index.contents a:is(:hover, :focus-visible) svg {
+    transform: translateY(0.2rem);
   }
 }

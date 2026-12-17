@@ -43,8 +43,9 @@ With no complete Resend configuration, an existing `INQUIRY_WEBHOOK_URL` can sti
 | --- | --- |
 | `app/page.tsx`, `components/hero.tsx`, `components/studio.tsx` | Introduction, product preview with inline pilot invitation, three services and contact |
 | `app/product/page.tsx` | CRM pilot details, dental walkthrough, ten feature examples and setup |
-| `app/services/page.tsx` | Custom design, software and automation guide |
-| `lib/site.ts`, `components/structured-data.tsx`, `public/sitemap.xml`, `public/robots.txt`, `public/llms.txt` | Search metadata, public site name and crawlable links |
+| `app/services/page.tsx`, `app/services/[slug]/page.tsx`, `lib/offerings.ts` | Service directory and six static pages with examples, related services and FAQs |
+| `app/resources/page.tsx`, `app/contact/page.tsx` | Project guides and the same validated inquiry form used on the homepage |
+| `lib/site.ts`, `components/structured-data.tsx`, `app/sitemap.ts`, `public/robots.txt`, `public/llms.txt` | Search metadata, public site name and crawlable links |
 | `components/light-path.tsx`, `components/surface-light.tsx` | Pointer lighting and reduced-motion aware accents |
 | `lib/workspace.ts` | Shared navigation, ten CRM capabilities, eight individual services used by legacy estimates |
 | `components/axis-engine.tsx`, `components/assembly.tsx` | Projected SVG plates and the phone, calendar and contact record built in HTML |
@@ -79,6 +80,8 @@ The homepage CRM demo follows a cleaning business in Austin, Texas through profi
 “See the CRM” scrolls to the CRM preview. “Talk to us” takes visitors to the name, email and message fields. Both pilot links use /?interest=pilot#contact to prepare an editable message. The CRM pilot carries no estimate. Asking about it does not create an account.
 
 The CRM pilot is available at `/product`. The old `/crm` address permanently redirects there. The retired package pages at `/launch`, `/branding`, `/social-media`, `/rebrand-rebuild` and `/full-automate` return HTTP 404. Keep them crawlable so search engines can see that response. The canonical site is https://www.pr-axisdev.com/.
+
+The sitemap at /sitemap.xml is generated from the service list. Service links use /contact?interest= followed by a service slug. Keep the short editable opening in components/contact-form.tsx in sync when adding a service. Studio aliases belong to the organization in lib/site.ts. The preferred website name remains pr-axis.
 
 Old package query strings no longer select an offer. Individual service links such as `/?services=design:brand,build:websites#contact` still prefill those choices. The Design, Development and Internal systems links on the public site open an editable draft.
 

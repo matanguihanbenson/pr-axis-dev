@@ -39,7 +39,7 @@ export const organization = {
   "@type": "Organization",
   "@id": origin + "/#organization",
   name: brandName,
-  alternateName: "pr-axis dev",
+  alternateName: ["pr-axis dev", "Praxis", "Praxis Dev", "PR Axis"],
   url: origin + "/",
   logo: origin + "/apple-touch-icon.png",
   email: "hello@pr-axisdev.com",

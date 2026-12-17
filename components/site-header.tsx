@@ -8,7 +8,8 @@ import { Icon } from "./symbol";
 import { navigation } from "@/lib/workspace";
 
 export function SiteHeader() {
-  const home = usePathname() === "/" ? "" : "/";
+  const path = usePathname();
+  const home = path === "/" ? "" : "/";
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -70,7 +71,10 @@ export function SiteHeader() {
           <StudioLogo />
         </a>
         <section className="site-header__actions">
-          <a className="nav-cta" href={home + "#contact"}>
+          <a
+            className="nav-cta"
+            href={path === "/contact" ? "#inquiry" : home + "#contact"}
+          >
             Talk to us <Icon name="up" size={16} />
           </a>
           <button
@@ -93,8 +97,14 @@ export function SiteHeader() {
           {navigation.map(([id, label]) => (
             <a
               key={id}
-              href={home + "#" + id}
-              aria-current={active === id ? "location" : undefined}
+              href={home && id !== "faq" ? "/" + id : home + "#" + id}
+              aria-current={
+                path === "/" + id
+                  ? "page"
+                  : path.startsWith("/" + id + "/") || active === id
+                    ? "location"
+                    : undefined
+              }
             >
               {label}
             </a>

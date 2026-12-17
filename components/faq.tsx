@@ -26,7 +26,11 @@ const questions = [
   ],
 ] as const;
 
-export function Faq() {
+export function Faq({
+  items = questions,
+}: {
+  items?: readonly (readonly [string, string])[];
+}) {
   return (
     <CollapsibleGroup
       type="single"
@@ -34,7 +38,7 @@ export function Faq() {
       density="spacious"
       className="questions"
     >
-      {questions.map(([question, answer]) => (
+      {items.map(([question, answer]) => (
         <Collapsible
           key={question}
           value={question}

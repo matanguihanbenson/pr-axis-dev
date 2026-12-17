@@ -25,6 +25,8 @@ export function SiteFooter() {
               {label}
             </a>
           ))}
+          <Link href="/resources">Resources</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
         <Link href="#top">
           Back to top <Icon name="up" size={15} />

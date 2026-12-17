@@ -7,5 +7,15 @@
 - [Homepage](https://www.pr-axisdev.com/) — Studio overview and common questions.
 - [CRM for service businesses](https://www.pr-axisdev.com/product) — An invitation-based pilot for managing customer inquiries, appointments, reminders and follow-ups. Businesses choose modules for their industry.
 - [Design, development and automation](https://www.pr-axisdev.com/services) — Examples of custom work, how to choose the right approach and what to include in a project brief.
-- [Contact](https://www.pr-axisdev.com/#contact) — Request an estimate or ask about the CRM pilot. Project pricing depends on scope.
-- [Privacy](https://www.pr-axisdev.com/privacy) — How the inquiry form and analytics use visitor information.
+- [Project guides](https://www.pr-axisdev.com/resources) — Choosing software, replacing spreadsheets, planning reminders and writing a project brief.
+- [Contact](https://www.pr-axisdev.com/contact) — Request an estimate or ask about the CRM pilot. Project pricing depends on scope.
+- [Privacy policy](https://www.pr-axisdev.com/privacy) — How the inquiry form and analytics use visitor information.
+
+## Services
+
+- [UI and UX design](https://www.pr-axisdev.com/services/ui-ux-design)
+- [Web development](https://www.pr-axisdev.com/services/web-development)
+- [Mobile app development](https://www.pr-axisdev.com/services/mobile-app-development)
+- [Custom software development](https://www.pr-axisdev.com/services/custom-software)
+- [Internal tools](https://www.pr-axisdev.com/services/internal-tools)
+- [Workflow automation](https://www.pr-axisdev.com/services/workflow-automation)

@@ -1,15 +1,10 @@
-import { AppShell } from "@astryxdesign/core/AppShell";
-import { VStack } from "@astryxdesign/core/Stack";
 import Link from "next/link";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
+import { StudioPage } from "@/components/studio-page";
+import { offerings } from "@/lib/offerings";
 import { ServiceArt } from "@/components/service-art";
-import { StoryPlayback } from "@/components/story-playback";
-import { StructuredData } from "@/components/structured-data";
-import { SurfaceLight } from "@/components/surface-light";
 import { AxisLabel } from "@/components/axis-label";
 import { Icon } from "@/components/symbol";
-import { pageMetadata, organization, origin } from "@/lib/site";
+import { pageMetadata, origin } from "@/lib/site";
 
 export const metadata = pageMetadata(
   "/services",
@@ -57,102 +52,104 @@ const work = [
 
 export default function ServicesPage() {
   return (
-    <>
-      <StructuredData
-        items={[
-          organization,
-          ...work.map((item) => ({
-            "@type": "Service",
-            "@id": origin + "/services#" + item.id,
-            name: item.title,
-            serviceType: item.title,
-            description: item.summary,
-            provider: { "@id": organization["@id"] },
+    <StudioPage
+      items={[
+        {
+          "@type": "ItemList",
+          name: "Studio services",
+          itemListElement: offerings.map(({ slug, name }, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name,
+            url: origin + "/services/" + slug,
           })),
-        ]}
-      />
-      <a href="#top" className="action primary skip">
-        Skip to content
-      </a>
-      <SiteHeader />
-      <AppShell variant="surface" height="auto" contentPadding={6}>
-        <VStack gap={10} className="home service-page">
-          <section id="top" className="chapter page-shell">
-            <header className="chapter-title centered">
-              <AxisLabel>Studio services</AxisLabel>
-              <h1 className="h1">
-                What do you want to build<em>?</em>
-              </h1>
-              <p className="blurb">
-                Start with the task you want to make easier for your customers
-                or your team.
-              </p>
-              <nav className="guide-nav" aria-label="Find a service">
-                {work.map(({ id, label }) => (
-                  <a className="text-link" key={id} href={"#" + id}>
-                    {label} <Icon name="down" size={15} />
-                  </a>
+        },
+      ]}
+    >
+      <section id="top" className="chapter page-shell">
+        <header className="chapter-title centered">
+          <AxisLabel>Studio services</AxisLabel>
+          <h1 className="h1">
+            What do you want to build<em>?</em>
+          </h1>
+          <p className="blurb">
+            Start with the task you want to make easier for your customers or
+            your team.
+          </p>
+          <nav className="guide-nav" aria-label="Find a service">
+            {work.map(({ id, label }) => (
+              <a className="text-link" key={id} href={"#" + id}>
+                {label} <Icon name="down" size={15} />
+              </a>
+            ))}
+          </nav>
+        </header>
+      </section>
+      {work.map(({ id, title, label, summary, example, brief, action }) => (
+        <section
+          className="chapter page-shell split service-detail"
+          id={id}
+          key={id}
+        >
+          <ServiceArt kind={id} />
+          <article className="chapter-title">
+            <AxisLabel>{label}</AxisLabel>
+            <h2>
+              {title}
+              <em>.</em>
+            </h2>
+            <p className="blurb">{summary}</p>
+            <p>{example}</p>
+            <nav aria-label={label + " services"} className="offering-index">
+              {offerings
+                .filter((item) => item.group === id)
+                .map(({ name, slug }) => (
+                  <Link key={slug} href={"/services/" + slug}>
+                    {name}
+                    <Icon name="right" size={17} />
+                  </Link>
                 ))}
-              </nav>
-            </header>
-          </section>
-          {work.map(({ id, title, label, summary, example, brief, action }) => (
-            <section
-              className="chapter page-shell split service-detail"
-              id={id}
-              key={id}
-            >
-              <ServiceArt kind={id} />
-              <article className="chapter-title">
-                <AxisLabel>{label}</AxisLabel>
-                <h2>
-                  {title}
-                  <em>.</em>
-                </h2>
-                <p className="blurb">{summary}</p>
-                <p>{example}</p>
-                <p>{brief}</p>
-                <Link href={`/?interest=${id}#contact`} className="text-link">
-                  {action}
-                  <Icon name="up" size={16} />
-                </Link>
-              </article>
-            </section>
-          ))}
-          <section className="chapter page-shell split guide-end">
-            <header className="chapter-title">
-              <AxisLabel>Choosing a starting point</AxisLabel>
-              <h2>
-                CRM or custom build<em>?</em>
-              </h2>
-            </header>
-            <section>
-              <p>
-                If your team mainly handles inquiries, appointments and
-                follow-ups, take a look at the pr-axis CRM pilot. For a workflow
-                with its own approvals, customer portal or reporting rules, tell
-                us how it works today.
-              </p>
-              <p>
-                We estimate custom projects based on the work involved,
-                integrations and timing. You can ask for an estimate without
-                choosing a service first.
-              </p>
-              <nav className="guide-nav" aria-label="Next steps">
-                <Link className="action primary" href="/#contact">
-                  Request an estimate <Icon name="up" size={16} />
-                </Link>
-                <Link className="text-link" href="/product">
-                  Explore the CRM <Icon name="right" size={16} />
-                </Link>
-              </nav>
-            </section>
-          </section>
-        </VStack>
-      </AppShell>
-      <SiteFooter />
-      <StoryPlayback />
-      <SurfaceLight />
-    </>
+            </nav>
+            <p>{brief}</p>
+            <Link href={`/?interest=${id}#contact`} className="text-link">
+              {action}
+              <Icon name="up" size={16} />
+            </Link>
+          </article>
+        </section>
+      ))}
+      <section className="chapter page-shell split guide-end">
+        <header className="chapter-title">
+          <AxisLabel>Choosing a starting point</AxisLabel>
+          <h2>
+            CRM or custom build<em>?</em>
+          </h2>
+        </header>
+        <section>
+          <p>
+            If your team mainly handles inquiries, appointments and follow-ups,
+            take a look at the pr-axis CRM pilot. For a workflow with its own
+            approvals, customer portal or reporting rules, tell us how it works
+            today.
+          </p>
+          <p>
+            We estimate custom projects based on the work involved, integrations
+            and timing. You can ask for an estimate without choosing a service
+            first.
+          </p>
+          <nav className="guide-nav" aria-label="Next steps">
+            <Link className="action primary" href="/#contact">
+              Request an estimate <Icon name="up" size={16} />
+            </Link>
+            <Link className="text-link" href="/resources">
+              Read project guides <Icon name="right" size={16} />
+            </Link>
+            <Link className="text-link" href="/product">
+              Explore the CRM <Icon name="right" size={16} />
+            </Link>
+          </nav>
+        </section>
+      </section>
+    </StudioPage>
   );
 }

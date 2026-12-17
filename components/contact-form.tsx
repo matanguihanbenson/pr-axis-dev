@@ -6,10 +6,20 @@ import { ESTIMATE_SERVICES } from "@/lib/estimate-helpers";
 import { PILLARS, serviceKey } from "@/lib/services";
 import { Icon } from "./symbol";
 import { Estimate } from "./estimate";
+import type { ServiceSlug } from "@/lib/offerings";
 import { studioServices } from "@/lib/workspace";
 
 const NOT_SURE = "not-sure";
+const serviceOpenings: Record<ServiceSlug, string> = {
+  "ui-ux-design": "I’d like help with UI and UX design.",
+  "web-development": "I’d like to discuss a website or web app.",
+  "mobile-app-development": "I’d like to discuss a mobile app.",
+  "custom-software": "I’d like to discuss custom software.",
+  "workflow-automation": "I’d like to automate a workflow.",
+  "internal-tools": "I’d like to build an internal tool.",
+};
 const prompts = new Map([
+  ...Object.entries(serviceOpenings),
   ["pilot", "I’d like to try the CRM pilot."],
   ["design", "I’d like help with a design project."],
   ["build", "I’d like to build a website or app."],

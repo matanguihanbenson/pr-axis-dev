@@ -9,7 +9,7 @@ export function SurfaceLight() {
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     const fine = matchMedia("(hover: hover) and (pointer: fine)");
     const surfaces = document.querySelectorAll<HTMLElement>(
-      ".portfolio li, .walkthrough, .service-detail .service-art",
+      ".portfolio li, .walkthrough, .service-detail .service-art, .offering .service-art",
     );
     const paths = document.querySelectorAll(
       ".light-path, .signal, .chapter-title .kicker",
